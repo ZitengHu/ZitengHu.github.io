@@ -1,15 +1,32 @@
 .academic-profile { line-height: 1.7; }
 .academic-profile section { margin-block: 1.8rem; }
-.academic-profile h2 { margin-bottom: 1rem; }
+.academic-profile h2 {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  margin-bottom: 1rem;
+}
+.academic-profile .academic-section-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.8em;
+  block-size: 1.8em;
+  border-radius: .35em;
+  background: var(--global-code-background-color, #f6f8fa);
+  color: var(--global-link-color, #2780a8);
+  font-size: .72em;
+}
 .academic-profile h3 { font-size: 1.05em; margin: 0 0 .3rem; line-height: 1.5; }
 .academic-profile p { margin: 0 0 .7rem; }
-.academic-language { display: flex; justify-content: flex-end; gap: .5rem; margin-bottom: 1.3rem; font-size: .85em; }
+.academic-language { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; margin-bottom: 1.3rem; font-size: .85em; }
 .academic-topics { display: flex; flex-wrap: wrap; gap: .5rem .8rem; padding: 0; list-style: none; }
 .academic-topics li { border: 1px solid var(--global-border-color, #d7dce0); border-radius: .3rem; padding: .2rem .65rem; font-size: .85em; }
 .academic-entry { margin-bottom: 1.4rem; }
 .academic-meta, .academic-authors { font-size: .88em; }
 .academic-meta, .academic-updated { color: var(--global-text-color-light, #59636e); }
-.academic-links { display: flex; flex-wrap: wrap; gap: .2rem .45rem; font-size: .85em; }
+.academic-links { display: flex; flex-wrap: wrap; gap: .3rem .85rem; font-size: .85em; }
+.academic-links a > i { margin-inline-end: .35em; font-size: .9em; }
 .academic-publications { padding-inline-start: 1.45rem; }
 .academic-publications > li { padding-inline-start: .25rem; margin-bottom: 1.45rem; }
 .academic-publications p { margin-bottom: .3rem; }
@@ -27,7 +44,8 @@
   .academic-topics li { font-size: .8em; }
 }
 @media print {
-  .academic-language, .academic-updated { display: none; }
+  .academic-language, .academic-updated,
+  .academic-profile .academic-section-icon, .academic-links a > i { display: none; }
   .academic-profile section { break-inside: auto; }
   .academic-entry, .academic-publications > li { break-inside: avoid; }
 }
