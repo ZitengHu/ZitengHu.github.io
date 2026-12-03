@@ -1,0 +1,22 @@
+{% assign entries = include.entries %}
+{% assign lang = page.profile_language | default: "en" %}
+{% assign ui = site.data.cv.ui[lang] %}
+<ol class="academic-publications">
+  {% for paper in entries %}
+  <li>
+    <p class="academic-publication-title">{{ paper.title | escape }}</p>
+    <p class="academic-authors">{{ paper.authors | escape | replace: 'Ziteng Hu', '<strong>Ziteng Hu</strong>' }}</p>
+    <p class="academic-venue">
+      {% if paper.status == 'published' %}
+        <em>{{ paper.venue | escape }}</em>, {{ paper.year | escape }}{% if paper.details %}, {{ paper.details | escape }}{% endif %}.
+        {% if paper.ccf %}<span class="academic-badge">{{ paper.ccf | escape }}</span>{% endif %}
+      {% else %}
+        <span class="academic-status">{{ ui.under_review | escape }}</span>
+      {% endif %}
+    </p>
+    {% if paper.links.size > 0 %}
+    <p class="academic-links">{% for link in paper.links %}<a href="{{ link.url | escape }}">{{ link.label[lang] | escape }}</a>{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}{% endfor %}</p>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>

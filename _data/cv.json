@@ -1,152 +1,389 @@
 {
+  "updated": "2026-12-01",
   "basics": {
-    "name": "Your Sidebar Name",
-    "email": "none@example.org",
-    "phone": "",
-    "website": "https://academicpages.github.io",
-    "summary": "Currently employed at Red Brick University. Short biography for the left-hand sidebar",
-    "location": {
-      "address": "",
-      "postalCode": "",
-      "city": "Earth",
-      "countryCode": "US",
-      "region": ""
+    "name": "Ziteng Hu",
+    "name_zh": "胡子腾",
+    "email": "zitenghu@hdu.edu.cn",
+    "website": "https://zitenghu.github.io",
+    "github": "https://github.com/ZitengHu",
+    "bio": {
+      "en": "I am a Ph.D. student in Computer Science and Technology at the School of Computer Science, Hangzhou Dianzi University (HDU), advised by Prof. Yingjie Xia. I conduct research with the Chip Security Lab at the School of Microelectronics.",
+      "zh": "我是杭州电子科技大学计算机学院计算机科学与技术专业博士研究生，导师为夏莹杰教授，在微电子学院芯片与安全实验室开展研究。"
     },
-    "profiles": [
-      {
-        "network": "Google Scholar",
-        "username": "",
-        "url": "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
-      },
-      {
-        "network": "ORCID",
-        "username": "",
-        "url": "https://orcid.org/yourorcidurl"
-      },
-      {
-        "network": "GitHub",
-        "username": "academicpages",
-        "url": "https://github.com/academicpages"
-      }
-    ]
+    "focus": {
+      "en": "My research focuses on large language models and agents for chip design and hardware security, including secure Verilog generation, RTL vulnerability analysis, hardware Trojan detection, and HDL question answering.",
+      "zh": "研究方向为大语言模型与智能体辅助芯片设计及硬件安全，主要关注安全 Verilog 代码生成、RTL 漏洞分析、硬件木马检测及硬件描述语言问答。"
+    },
+    "personal": {
+      "en": "Outside research, I enjoy running and marathons.",
+      "zh": "科研之外，我喜欢跑步和马拉松。"
+    }
   },
-  "work": [],
+  "ui": {
+    "en": {
+      "research": "Research Interests",
+      "education": "Education",
+      "experience": "Research Experience",
+      "publications": "Publications",
+      "selected_publications": "Selected Publication",
+      "manuscripts": "Manuscripts Under Review",
+      "funding": "Research Funding",
+      "software": "Software",
+      "honors": "Honors and Awards",
+      "patents": "Patent Application",
+      "service": "Academic Service",
+      "skills": "Skills",
+      "reviewer": "Ad hoc reviewer",
+      "advisor": "Advisor",
+      "more_publications": "All publications",
+      "project": "Project",
+      "documentation": "Documentation",
+      "downloads": "Downloads",
+      "updated": "Last updated",
+      "about": "About Me",
+      "under_review": "Manuscript under review",
+      "approved": "Approved"
+    },
+    "zh": {
+      "research": "研究方向",
+      "education": "教育经历",
+      "experience": "科研经历",
+      "publications": "发表论文",
+      "selected_publications": "代表性论文",
+      "manuscripts": "在审论文",
+      "funding": "科研项目",
+      "software": "科研软件",
+      "honors": "荣誉奖励",
+      "patents": "发明专利申请",
+      "service": "学术服务",
+      "skills": "个人技能",
+      "reviewer": "期刊审稿人",
+      "advisor": "导师",
+      "more_publications": "全部论文",
+      "project": "项目主页",
+      "documentation": "使用文档",
+      "downloads": "下载",
+      "updated": "更新日期",
+      "about": "个人简介",
+      "under_review": "在审稿件",
+      "approved": "已获批立项"
+    }
+  },
+  "interests": [
+    {
+      "en": "Large language models and agents",
+      "zh": "大语言模型与智能体"
+    },
+    {
+      "en": "Electronic design automation and HDL",
+      "zh": "电子设计自动化与硬件描述语言"
+    },
+    {
+      "en": "Hardware security and RTL vulnerabilities",
+      "zh": "硬件安全与 RTL 漏洞"
+    },
+    {
+      "en": "Hardware Trojan detection",
+      "zh": "硬件木马检测"
+    }
+  ],
   "education": [
     {
-      "institution": "GitHub University",
-      "area": "Ph.D in Version Control Theory",
-      "studyType": "",
-      "startDate": "",
-      "endDate": "2018",
-      "gpa": null,
-      "courses": []
+      "institution": {
+        "en": "Hangzhou Dianzi University",
+        "zh": "杭州电子科技大学"
+      },
+      "degree": {
+        "en": "Ph.D. student, Computer Science and Technology",
+        "zh": "计算机科学与技术，博士研究生"
+      },
+      "dates": {
+        "en": "Sep. 2024–Present",
+        "zh": "2024.09—至今"
+      },
+      "advisor": {
+        "en": "Prof. Yingjie Xia",
+        "zh": "夏莹杰教授"
+      }
     },
     {
-      "institution": "GitHub University",
-      "area": "M.S. in Jekyll",
-      "studyType": "",
-      "startDate": "",
-      "endDate": "2014",
-      "gpa": null,
-      "courses": []
+      "institution": {
+        "en": "Hangzhou Dianzi University",
+        "zh": "杭州电子科技大学"
+      },
+      "degree": {
+        "en": "M.S., Electronic Science and Technology",
+        "zh": "电子科学与技术，硕士"
+      },
+      "dates": {
+        "en": "Sep. 2021–Jun. 2024",
+        "zh": "2021.09—2024.06"
+      },
+      "advisor": {
+        "en": "Prof. Liang Zheng",
+        "zh": "郑梁教授"
+      }
     },
     {
-      "institution": "GitHub University",
-      "area": "B.S. in GitHub",
-      "studyType": "",
-      "startDate": "",
-      "endDate": "2012",
-      "gpa": null,
-      "courses": []
+      "institution": {
+        "en": "Shandong Jiaotong University",
+        "zh": "山东交通学院"
+      },
+      "degree": {
+        "en": "Bachelor's degree, Electronic Information Engineering; English (dual degree)",
+        "zh": "电子信息工程，本科；英语双学位"
+      },
+      "dates": {
+        "en": "Sep. 2016–Jun. 2020",
+        "zh": "2016.09—2020.06"
+      }
     }
   ],
-  "skills": [],
-  "languages": [],
-  "interests": [],
-  "references": [],
+  "experience": [
+    {
+      "title": {
+        "en": "LLM-Assisted Hardware Design and Security",
+        "zh": "大语言模型辅助的硬件设计与安全研究"
+      },
+      "institution": {
+        "en": "Chip Security Lab, School of Microelectronics, Hangzhou Dianzi University",
+        "zh": "杭州电子科技大学微电子学院芯片与安全实验室"
+      },
+      "dates": {
+        "en": "Sep. 2024–Present",
+        "zh": "2024.09—至今"
+      },
+      "details": [
+        {
+          "en": "Proposed SecFSM, a knowledge-graph-guided framework that incorporates hardware-security knowledge into Verilog generation to mitigate security defects in finite state machines for SoCs.",
+          "zh": "提出知识图谱引导的大语言模型框架 SecFSM，将硬件安全知识融入 Verilog 生成过程，缓解 SoC 有限状态机中的安全缺陷。"
+        },
+        {
+          "en": "Study RTL vulnerability analysis and hardware Trojan detection, and develop AI-assisted tools for chip-design workflows.",
+          "zh": "开展 RTL 漏洞分析与硬件木马检测研究，开发面向芯片设计工作流的人工智能辅助工具。"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Research Collaboration on LLM-Based HDL Question Answering",
+        "zh": "硬件描述语言问答科研合作"
+      },
+      "institution": {
+        "en": "State Key Laboratory of Blockchain and Data Security, Zhejiang University",
+        "zh": "浙江大学区块链与数据安全全国重点实验室"
+      },
+      "dates": {
+        "en": "Oct. 2025–Oct. 2026",
+        "zh": "2025.10—2026.10"
+      },
+      "details": [
+        {
+          "en": "Measured over-answering in LLM-based hardware description language question answering and studied methods to improve answer relevance and conciseness.",
+          "zh": "研究大语言模型在硬件描述语言问答中的过度回答问题，开展测量分析，并探索提升回答相关性与简洁性的方法。"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Generative Models for Data-Scarce Visual Tasks",
+        "zh": "面向数据稀缺视觉任务的生成模型"
+      },
+      "institution": {
+        "en": "Hangzhou Dianzi University · Master's research",
+        "zh": "杭州电子科技大学 · 硕士阶段"
+      },
+      "dates": {
+        "en": "Sep. 2021–Jun. 2024",
+        "zh": "2021.09—2024.06"
+      },
+      "details": [
+        {
+          "en": "Designed a correlated siamese neural network for all-day PTZ surveillance image alignment.",
+          "zh": "设计关联系孪生神经网络，用于全天候 PTZ 监控图像对齐。"
+        },
+        {
+          "en": "Developed a weakly supervised CycleGAN for X-ray image translation to address the scarcity of paired cross-modality training data.",
+          "zh": "研究弱监督 CycleGAN 用于 X 射线图像翻译，缓解成对跨模态训练数据稀缺的问题。"
+        }
+      ]
+    }
+  ],
   "publications": [
     {
-      "name": "Paper Title Number 1",
-      "publisher": "Journal 1",
-      "releaseDate": "2009-10-01",
-      "website": "https://academicpages.github.io/files/paper1.pdf",
-      "summary": "This paper is about the number 1. The number 2 is left for future work."
+      "title": "SecFSM: Knowledge Graph-Guided LLMs for Generating Secure Verilog Code of Finite State Machine in SoCs",
+      "authors": "Ziteng Hu, Yingjie Xia, Jiachi Chen, Li Kuang, Yao Wan",
+      "venue": "IEEE Transactions on Dependable and Secure Computing (TDSC)",
+      "year": "2026",
+      "status": "published",
+      "ccf": "CCF A",
+      "links": [
+        {
+          "label": {
+            "en": "University news",
+            "zh": "学校报道"
+          },
+          "url": "https://meri.hdu.edu.cn/2026/0409/c13435a291070/page.htm"
+        }
+      ]
     },
     {
-      "name": "Paper Title Number 2",
-      "publisher": "Journal 1",
-      "releaseDate": "2010-10-01",
-      "website": "https://academicpages.github.io/files/paper2.pdf",
-      "summary": "This paper is about the number 2. The number 3 is left for future work."
+      "title": "X-ray image translation based on weakly supervised CycleGAN",
+      "authors": "Xiaolong Zheng, Ziteng Hu, Ji Hu, Huanhuan Wu, Liang Zheng",
+      "venue": "Journal of Visual Communication and Image Representation",
+      "year": "2026",
+      "details": "117: 104760",
+      "status": "published",
+      "links": [
+        {
+          "label": {
+            "en": "Publisher",
+            "zh": "出版页面"
+          },
+          "url": "https://www.sciencedirect.com/science/article/pii/S1047320326000556"
+        }
+      ]
     },
     {
-      "name": "Paper Title Number 3",
-      "publisher": "Journal 1",
-      "releaseDate": "2015-10-01",
-      "website": "https://academicpages.github.io/files/paper3.pdf",
-      "summary": "This paper is about the number 3. The number 4 is left for future work."
+      "title": "All-day Image Alignment for PTZ Surveillance Based on Correlated Siamese Neural Network",
+      "authors": "Ziteng Hu, Xiaolong Zheng, Shuai Wang, Guangming Xu, Huanhuan Wu, Liang Zheng, Chenggang Yan",
+      "venue": "Signal, Image and Video Processing",
+      "year": "2024",
+      "details": "18: 615–624",
+      "status": "published",
+      "links": [
+        {
+          "label": {
+            "en": "Publisher",
+            "zh": "出版页面"
+          },
+          "url": "https://link.springer.com/article/10.1007/s11760-023-02720-x"
+        }
+      ]
     },
     {
-      "name": "Paper Title Number 4",
-      "publisher": "GitHub Journal of Bugs",
-      "releaseDate": "2024-02-17",
-      "website": "https://academicpages.github.io/files/paper3.pdf",
-      "summary": "This paper is about fixing template issue #693."
+      "title": "When LLMs Over-Answer: Measuring and Mitigating Quality Issues in LLM-Based Hardware Description Language Question Answering",
+      "authors": "Ziteng Hu, Jiachi Chen, Wenhao Lv, et al.",
+      "status": "under_review",
+      "links": []
     }
   ],
-  "presentations": [
+  "funding": [
     {
-      "name": "Talk 1 on Relevant Topic in Your Field",
-      "event": "UC San Francisco, Department of Testing",
-      "date": "2012-03-01",
-      "location": "San Francisco, CA, USA",
-      "description": ""
-    },
-    {
-      "name": "Tutorial 1 on Relevant Topic in Your Field",
-      "event": "UC-Berkeley Institute for Testing Science",
-      "date": "2013-03-01",
-      "location": "Berkeley, CA, USA",
-      "description": ""
-    },
-    {
-      "name": "Talk 2 on Relevant Topic in Your Field",
-      "event": "London School of Testing",
-      "date": "2014-02-01",
-      "location": "London, UK",
-      "description": ""
-    },
-    {
-      "name": "Conference Proceeding talk 3 on Relevant Topic in Your Field",
-      "event": "Testing Institute of America 2014 Annual Conference",
-      "date": "2014-03-01",
-      "location": "Los Angeles, CA, USA",
-      "description": ""
+      "program": {
+        "en": "2027 Xinmiao Program, Zhejiang Provincial Natural Science Foundation",
+        "zh": "2027年度浙江省自然科学基金新苗项目"
+      },
+      "title": {
+        "en": "LLM-Driven Adaptive Detection of Hardware Trojans",
+        "zh": "大模型驱动的硬件木马自适应检测方法研究"
+      },
+      "role": {
+        "en": "Project applicant",
+        "zh": "项目申请人"
+      },
+      "status": "approved"
     }
   ],
-  "teaching": [
+  "software": [
     {
-      "course": "Teaching experience 1",
-      "institution": "University 1, Department",
-      "date": "2014-01-01",
-      "role": "Undergraduate course",
-      "description": ""
-    },
-    {
-      "course": "Teaching experience 2",
-      "institution": "University 1, Department",
-      "date": "2015-01-01",
-      "role": "Workshop",
-      "description": ""
+      "name": "CSL-AI4EDA",
+      "tagline": {
+        "en": "AI plugins for chip design",
+        "zh": "面向芯片设计的人工智能辅助插件"
+      },
+      "description": {
+        "en": "Developed and publicly released a suite of VS Code plugins for RTL vulnerability detection, optimization and repair, Verilog code generation, and HDL question answering.",
+        "zh": "开发并公开发布的一组 VS Code 插件，集成 RTL 漏洞检测、优化与修复、Verilog 代码生成及 HDL 问答功能。"
+      },
+      "details": {
+        "en": "Preview releases include installation guides, example designs, and interface demos.",
+        "zh": "已提供可安装的试用版本、使用文档、示例设计及界面演示。"
+      },
+      "url": "https://github.com/Chip-Security-Lab/CSL-AI4EDA",
+      "docs": "https://github.com/Chip-Security-Lab/CSL-AI4EDA/blob/main/docs/USER_GUIDE.md",
+      "downloads": "https://github.com/Chip-Security-Lab/CSL-AI4EDA/blob/main/docs/DOWNLOADS.md"
     }
   ],
-  "portfolio": [
+  "awards": [
     {
-      "name": "Portfolio item number 1",
-      "category": "portfolio",
-      "date": "",
-      "url": "",
-      "description": "Short description of portfolio item number 1<br/><img src='/images/500x300.png'>"
+      "dates": "2026",
+      "title": {
+        "en": "Selected for the Young Science and Technology Talent Development Program (Doctoral Track), China Association for Science and Technology (CAST)",
+        "zh": "入选中国科协青年科技人才培育工程博士生专项计划"
+      }
+    },
+    {
+      "dates": "2026",
+      "title": {
+        "en": "Heige Technology Scholarship, School of Computer Science, Hangzhou Dianzi University",
+        "zh": "杭州电子科技大学计算机学院黑格科技奖学金"
+      }
+    },
+    {
+      "dates": "2023, 2024",
+      "title": {
+        "en": "University Scholarship, Third Class",
+        "zh": "校级三等奖学金"
+      }
+    },
+    {
+      "dates": "2018, 2019",
+      "title": {
+        "en": "University Scholarship, First Class",
+        "zh": "校级一等奖学金"
+      }
+    },
+    {
+      "dates": "2019",
+      "title": {
+        "en": "Excellent Student",
+        "zh": "优秀学生"
+      }
+    }
+  ],
+  "patents": [
+    {
+      "title": {
+        "en": "A Knowledge Graph-Assisted Code Generation Method for Secure FSM Design",
+        "zh": "一种面向安全FSM设计的知识图谱辅助代码生成方法"
+      },
+      "status": {
+        "en": "Chinese invention patent application",
+        "zh": "中国发明专利申请"
+      }
+    }
+  ],
+  "service": [
+    {
+      "name": "IEEE Transactions on Dependable and Secure Computing",
+      "short": "TDSC"
+    },
+    {
+      "name": "IEEE Transactions on Information Forensics and Security",
+      "short": "TIFS"
+    }
+  ],
+  "skills": [
+    {
+      "title": {
+        "en": "Technical",
+        "zh": "技术"
+      },
+      "details": {
+        "en": "Python, C++, Linux, AI agents",
+        "zh": "Python、C++、Linux、AI 智能体"
+      }
+    },
+    {
+      "title": {
+        "en": "Languages",
+        "zh": "语言"
+      },
+      "details": {
+        "en": "Chinese (native); English (fluent, dual degree)",
+        "zh": "中文（母语）；英语（双学位）"
+      }
     }
   ]
 }

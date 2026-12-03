@@ -1,0 +1,130 @@
+{% assign profile = site.data.cv %}
+{% assign lang = page.profile_language | default: "en" %}
+{% assign ui = profile.ui[lang] %}
+{% assign section = page.profile_section | default: "home" %}
+<div class="academic-profile" lang="{% if lang == 'zh' %}zh-CN{% else %}en{% endif %}">
+  <nav class="academic-language" aria-label="Language">
+    {% if lang == 'zh' %}<a href="{{ page.language_alternate | relative_url }}" lang="en">English</a><span aria-hidden="true"> / </span><strong>中文</strong>{% else %}<strong>English</strong><span aria-hidden="true"> / </span><a href="{{ page.language_alternate | relative_url }}" lang="zh-CN">中文</a>{% endif %}
+  </nav>
+
+  {% if section == 'home' or section == 'cv' %}
+  <section class="academic-intro" aria-label="{{ ui.about | escape }}">
+    <p>{{ profile.basics.bio[lang] | escape }}</p>
+    <p>{{ profile.basics.focus[lang] | escape }}</p>
+    <p class="academic-links"><a href="mailto:{{ profile.basics.email | escape }}">{{ profile.basics.email | escape }}</a><span aria-hidden="true"> · </span><a href="{{ profile.basics.github | escape }}">GitHub</a></p>
+  </section>
+  {% endif %}
+
+  {% if section == 'home' or section == 'research' or section == 'cv' %}
+  <section id="research-interests">
+    <h2>{{ ui.research | escape }}</h2>
+    <ul class="academic-topics">{% for item in profile.interests %}<li>{{ item[lang] | escape }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if section == 'cv' %}
+  <section id="education">
+    <h2>{{ ui.education | escape }}</h2>
+    {% for item in profile.education %}
+    <article class="academic-entry">
+      <h3>{{ item.institution[lang] | escape }}</h3>
+      <p class="academic-meta">{{ item.dates[lang] | escape }}</p>
+      <p>{{ item.degree[lang] | escape }}{% if item.advisor %}<br>{{ ui.advisor | escape }}: {{ item.advisor[lang] | escape }}{% endif %}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if section == 'research' or section == 'cv' %}
+  <section id="research-experience">
+    <h2>{{ ui.experience | escape }}</h2>
+    {% for item in profile.experience %}
+    <article class="academic-entry">
+      <h3>{{ item.title[lang] | escape }}</h3>
+      <p class="academic-meta">{{ item.institution[lang] | escape }}<br>{{ item.dates[lang] | escape }}</p>
+      <ul>{% for detail in item.details %}<li>{{ detail[lang] | escape }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if section == 'home' or section == 'publications' or section == 'cv' %}
+  {% assign published = profile.publications | where: 'status', 'published' %}
+  <section id="publications">
+    <h2>{% if section == 'home' %}{{ ui.selected_publications | escape }}{% else %}{{ ui.publications | escape }}{% endif %}</h2>
+    {% if section == 'home' %}{% assign selected = published | slice: 0, 1 %}{% include academic/publications.html entries=selected %}
+    <p><a href="{% if lang == 'zh' %}{{ '/zh/publications/' | relative_url }}{% else %}{{ '/publications/' | relative_url }}{% endif %}">{{ ui.more_publications | escape }} &rarr;</a></p>
+    {% else %}{% include academic/publications.html entries=published %}{% endif %}
+  </section>
+  {% endif %}
+
+  {% if section == 'publications' or section == 'cv' %}
+  {% assign manuscripts = profile.publications | where: 'status', 'under_review' %}
+  {% if manuscripts.size > 0 %}
+  <section id="manuscripts">
+    <h2>{{ ui.manuscripts | escape }}</h2>
+    {% include academic/publications.html entries=manuscripts %}
+  </section>
+  {% endif %}
+  {% endif %}
+
+  {% if section == 'home' or section == 'research' or section == 'cv' %}
+  <section id="research-funding">
+    <h2>{{ ui.funding | escape }}</h2>
+    {% for item in profile.funding %}
+    <article class="academic-entry">
+      <h3>{{ item.title[lang] | escape }}</h3>
+      <p>{{ item.program[lang] | escape }}</p>
+      <p class="academic-meta">{{ item.role[lang] | escape }}<span aria-hidden="true"> · </span>{{ ui.approved | escape }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if section == 'home' or section == 'software' or section == 'cv' %}
+  <section id="software">
+    <h2>{{ ui.software | escape }}</h2>
+    {% for item in profile.software %}
+    <article class="academic-entry academic-software">
+      <h3><a href="{{ item.url | escape }}">{{ item.name | escape }}</a></h3>
+      <p class="academic-meta">{{ item.tagline[lang] | escape }}</p>
+      <p>{{ item.description[lang] | escape }}</p>
+      {% if section == 'software' %}<p>{{ item.details[lang] | escape }}</p>{% endif %}
+      <p class="academic-links"><a href="{{ item.url | escape }}">{{ ui.project | escape }}</a><span aria-hidden="true"> · </span><a href="{{ item.docs | escape }}">{{ ui.documentation | escape }}</a><span aria-hidden="true"> · </span><a href="{{ item.downloads | escape }}">{{ ui.downloads | escape }}</a></p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if section == 'home' or section == 'cv' %}
+  <section id="honors">
+    <h2>{{ ui.honors | escape }}</h2>
+    <ul class="academic-awards">{% for item in profile.awards %}{% if section == 'cv' or forloop.index <= 2 %}<li><strong>{{ item.dates | escape }}</strong> — {{ item.title[lang] | escape }}</li>{% endif %}{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if section == 'cv' %}
+  <section id="patents">
+    <h2>{{ ui.patents | escape }}</h2>
+    <ul>{% for item in profile.patents %}<li>{{ item.title[lang] | escape }}<br><span class="academic-meta">{{ item.status[lang] | escape }}</span></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if section == 'home' or section == 'cv' %}
+  <section id="academic-service">
+    <h2>{{ ui.service | escape }}</h2>
+    <p>{{ ui.reviewer | escape }}:</p>
+    <ul>{% for item in profile.service %}<li>{{ item.name | escape }} ({{ item.short | escape }})</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if section == 'cv' %}
+  <section id="skills">
+    <h2>{{ ui.skills | escape }}</h2>
+    <ul>{% for item in profile.skills %}<li><strong>{{ item.title[lang] | escape }}:</strong> {{ item.details[lang] | escape }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if section == 'home' or section == 'cv' %}<p class="academic-personal">{{ profile.basics.personal[lang] | escape }}</p>{% endif %}
+  <p class="academic-updated">{{ ui.updated | escape }}: {{ profile.updated | escape }}</p>
+</div>

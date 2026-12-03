@@ -1,0 +1,33 @@
+.academic-profile { line-height: 1.7; }
+.academic-profile section { margin-block: 1.8rem; }
+.academic-profile h2 { margin-bottom: 1rem; }
+.academic-profile h3 { font-size: 1.05em; margin: 0 0 .3rem; line-height: 1.5; }
+.academic-profile p { margin: 0 0 .7rem; }
+.academic-language { display: flex; justify-content: flex-end; gap: .5rem; margin-bottom: 1.3rem; font-size: .85em; }
+.academic-topics { display: flex; flex-wrap: wrap; gap: .5rem .8rem; padding: 0; list-style: none; }
+.academic-topics li { border: 1px solid var(--global-border-color, #d7dce0); border-radius: .3rem; padding: .2rem .65rem; font-size: .85em; }
+.academic-entry { margin-bottom: 1.4rem; }
+.academic-meta, .academic-authors { font-size: .88em; }
+.academic-meta, .academic-updated { color: var(--global-text-color-light, #59636e); }
+.academic-links { display: flex; flex-wrap: wrap; gap: .2rem .45rem; font-size: .85em; }
+.academic-publications { padding-inline-start: 1.45rem; }
+.academic-publications > li { padding-inline-start: .25rem; margin-bottom: 1.45rem; }
+.academic-publications p { margin-bottom: .3rem; }
+.academic-publication-title { font-weight: 650; line-height: 1.5; }
+.academic-venue { font-size: .88em; }
+.academic-badge, .academic-status { display: inline-block; border: 1px solid var(--global-border-color, #d7dce0); border-radius: .2rem; padding: .02rem .35rem; font-size: .85em; }
+.academic-software { padding: 1rem; border-inline-start: 3px solid var(--global-link-color, #2780a8); background: var(--global-code-background-color, #f6f8fa); }
+.academic-awards li { margin-bottom: .6rem; }
+.academic-personal { margin-top: 2rem !important; }
+.academic-updated { font-size: .75em; margin-top: 2rem !important; }
+@media (max-width: 600px) {
+  .academic-profile { overflow-wrap: anywhere; }
+  .academic-profile section { margin-block: 1.4rem; }
+  .academic-topics { gap: .4rem; }
+  .academic-topics li { font-size: .8em; }
+}
+@media print {
+  .academic-language, .academic-updated { display: none; }
+  .academic-profile section { break-inside: auto; }
+  .academic-entry, .academic-publications > li { break-inside: avoid; }
+}
