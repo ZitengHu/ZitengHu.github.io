@@ -1,138 +1,316 @@
-{% assign profile = site.data.cv %}
-{% assign lang = page.profile_language | default: "en" %}
-{% assign ui = profile.ui[lang] %}
-{% assign section = page.profile_section | default: "home" %}
-<div class="academic-profile" lang="{% if lang == 'zh' %}zh-CN{% else %}en{% endif %}">
-  <nav class="academic-language" aria-label="Language">
-    <i class="fa-solid fa-language" aria-hidden="true"></i>
-    {% if lang == 'zh' %}<a href="{{ page.language_alternate | relative_url }}" lang="en">English</a><span aria-hidden="true"> / </span><strong>中文</strong>{% else %}<strong>English</strong><span aria-hidden="true"> / </span><a href="{{ page.language_alternate | relative_url }}" lang="zh-CN">中文</a>{% endif %}
-  </nav>
+{% assign folio_profile = site.data.cv %}
+{% assign folio_lang = page.profile_language | default: 'en' %}
+{% assign folio_ui = folio_profile.ui[folio_lang] %}
+{% assign folio_section = page.profile_section | default: 'home' %}
 
-  {% if section == 'home' or section == 'cv' %}
-  <section class="academic-intro" aria-label="{{ ui.about | escape }}">
-    <p>{{ profile.basics.bio[lang] | escape }}</p>
-    <p>{{ profile.basics.focus[lang] | escape }}</p>
-    <p class="academic-links">
-      <a href="mailto:{{ profile.basics.email | escape }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>{{ profile.basics.email | escape }}</a>
-      <a href="{{ profile.basics.github | escape }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+{% if folio_lang == 'zh' %}
+  {% assign folio_primary_name = folio_profile.basics.name_zh %}
+  {% assign folio_alternate_name = folio_profile.basics.name %}
+  {% assign folio_alternate_lang = 'en' %}
+  {% assign folio_affiliation = '杭州电子科技大学' %}
+  {% assign folio_position = '计算机学院博士研究生' %}
+  {% assign folio_email_label = '邮箱' %}
+  {% assign folio_cv_label = '简历' %}
+  {% assign folio_cv_url = '/zh/cv/' %}
+  {% assign folio_research_url = '/zh/research/' %}
+  {% assign folio_publications_url = '/zh/publications/' %}
+  {% assign folio_software_url = '/zh/software/' %}
+  {% assign folio_contact_label = '联系方式与简历' %}
+  {% assign folio_background_label = '教育与科研经历' %}
+{% else %}
+  {% assign folio_primary_name = folio_profile.basics.name %}
+  {% assign folio_alternate_name = folio_profile.basics.name_zh %}
+  {% assign folio_alternate_lang = 'zh-CN' %}
+  {% assign folio_affiliation = 'Hangzhou Dianzi University' %}
+  {% assign folio_position = 'Ph.D. Student, School of Computer Science' %}
+  {% assign folio_email_label = 'Email' %}
+  {% assign folio_cv_label = 'CV' %}
+  {% assign folio_cv_url = '/cv/' %}
+  {% assign folio_research_url = '/research/' %}
+  {% assign folio_publications_url = '/publications/' %}
+  {% assign folio_software_url = '/software/' %}
+  {% assign folio_contact_label = 'Contact and CV' %}
+  {% assign folio_background_label = 'Academic Background' %}
+{% endif %}
+
+{% if folio_section == 'home' or folio_section == 'cv' %}
+<section id="about" class="folio-hero{% if folio_section != 'home' %} folio-hero--detail{% endif %}" aria-labelledby="folio-title">
+  <div class="folio-hero-copy">
+    <p class="folio-kicker">{{ folio_affiliation | escape }}</p>
+    <h1 id="folio-title">{{ folio_primary_name | escape }} <span class="folio-name-alt" lang="{{ folio_alternate_lang | escape }}">{{ folio_alternate_name | escape }}</span></h1>
+    <p class="folio-position">{{ folio_position | escape }}</p>
+    <div class="folio-bio">
+      <p>{{ folio_profile.basics.bio[folio_lang] | escape }}</p>
+      <p>{{ folio_profile.basics.focus[folio_lang] | escape }}</p>
+    </div>
+    <nav class="folio-actions" aria-label="{{ folio_contact_label | escape }}">
+      <a href="mailto:{{ folio_profile.basics.email | escape }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ folio_email_label | escape }}</a>
+      <a href="{{ folio_profile.basics.github | escape }}"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+      {% if folio_section == 'home' %}
+      <a href="{{ folio_cv_url | relative_url }}"><i class="fa-solid fa-id-card" aria-hidden="true"></i> {{ folio_cv_label | escape }}</a>
+      {% endif %}
+    </nav>
+  </div>
+  {% if folio_section == 'home' %}
+    {% include academic/chip-mark.html %}
+  {% endif %}
+</section>
+{% else %}
+<header class="folio-hero folio-hero--detail">
+  <div class="folio-hero-copy">
+    <h1 id="folio-title">{{ page.title | escape }}</h1>
+  </div>
+</header>
+{% endif %}
+
+{% if folio_section == 'home' or folio_section == 'cv' %}
+<section id="awards" class="folio-section" aria-labelledby="folio-awards-title">
+  <h2 id="folio-awards-title" class="folio-section-heading"><i class="fa-solid fa-trophy folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.honors | escape }}</h2>
+  <ul id="honors" class="folio-awards">
+    {% for item in folio_profile.awards %}
+    <li><span class="folio-date">{{ item.dates | escape }}</span><span>{{ item.title[folio_lang] | escape }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if folio_section == 'home' or folio_section == 'cv' or folio_section == 'research' %}
+<section id="research" class="folio-section" aria-labelledby="folio-research-title">
+  <h2 id="folio-research-title" class="folio-section-heading"><i class="fa-solid fa-microchip folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.research | escape }}</h2>
+  {% unless folio_section == 'home' %}
+  <ul id="research-interests" class="folio-topics">
+    {% for item in folio_profile.interests %}
+    <li>{{ item[folio_lang] | escape }}</li>
+    {% endfor %}
+  </ul>
+  {% endunless %}
+  {% if folio_section == 'home' or folio_section == 'research' %}
+    {% assign folio_publication_anchor_prefix = '' %}
+    {% if folio_section == 'research' %}
+      {% assign folio_publication_anchor_prefix = folio_publications_url | relative_url %}
+    {% endif %}
+  <div class="folio-research-grid"{% if folio_section == 'home' %} id="research-interests"{% endif %}>
+    {% if folio_lang == 'zh' %}
+    <article class="folio-research-card">
+      <h3>安全 RTL 与 Verilog</h3>
+      <p>SecFSM 将结构化硬件安全知识引入片上系统的有限状态机代码生成。</p>
+      <p class="folio-links"><a href="{{ folio_publication_anchor_prefix }}#paper-secfsm">SecFSM 论文 <span aria-hidden="true">→</span></a></p>
+    </article>
+    <article class="folio-research-card">
+      <h3>硬件木马检测</h3>
+      <p>探索如何利用大语言模型提升木马检测方法对不同电路设计的适应性。</p>
+      <p class="folio-links"><a href="#research-funding">新苗项目 <span aria-hidden="true">→</span></a></p>
+    </article>
+    <article class="folio-research-card">
+      <h3>硬件描述语言问答</h3>
+      <p>与浙江大学合作测量 HDL 问答中的过度回答现象，探索提升回答相关性与简洁性的方法。</p>
+      <p class="folio-links"><a href="{{ folio_publication_anchor_prefix }}#manuscripts">相关在审论文 <span aria-hidden="true">→</span></a></p>
+    </article>
+    {% else %}
+    <article class="folio-research-card">
+      <h3>Secure RTL and Verilog</h3>
+      <p>SecFSM brings structured hardware-security knowledge into finite-state-machine code generation for SoCs.</p>
+      <p class="folio-links"><a href="{{ folio_publication_anchor_prefix }}#paper-secfsm">SecFSM publication <span aria-hidden="true">→</span></a></p>
+    </article>
+    <article class="folio-research-card">
+      <h3>Hardware Trojan Detection</h3>
+      <p>I study how language models can help detection methods adapt to different circuit designs.</p>
+      <p class="folio-links"><a href="#research-funding">Xinmiao project <span aria-hidden="true">→</span></a></p>
+    </article>
+    <article class="folio-research-card">
+      <h3>HDL Question Answering</h3>
+      <p>Joint work with Zhejiang University measured over-answering and explored ways to make HDL answers more relevant and concise.</p>
+      <p class="folio-links"><a href="{{ folio_publication_anchor_prefix }}#manuscripts">Related manuscript under review <span aria-hidden="true">→</span></a></p>
+    </article>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if folio_profile.funding.size > 0 %}
+  <div id="research-funding">
+    <h3><i class="fa-solid fa-hand-holding-dollar folio-inline-icon" aria-hidden="true"></i> {{ folio_ui.funding | escape }}</h3>
+    {% for item in folio_profile.funding %}
+    <article class="folio-project">
+      <h4>{{ item.title[folio_lang] | escape }}</h4>
+      <p class="folio-meta">{{ item.program[folio_lang] | escape }}</p>
+      <p class="folio-meta">{{ item.role[folio_lang] | escape }}{% if item.status == 'approved' %}<span aria-hidden="true"> · </span>{{ folio_ui.approved | escape }}{% endif %}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if folio_section == 'home' %}
+  <p class="folio-section-link"><a href="{{ folio_research_url | relative_url }}">{% if folio_lang == 'zh' %}查看科研经历与项目{% else %}Research experience and projects{% endif %} <span aria-hidden="true">→</span></a></p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if folio_section == 'home' or folio_section == 'cv' or folio_section == 'publications' %}
+{% assign folio_published = folio_profile.publications | where: 'status', 'published' %}
+{% assign folio_years = folio_published | map: 'year' | uniq | sort | reverse %}
+{% assign folio_manuscripts = folio_profile.publications | where: 'status', 'under_review' %}
+{% if folio_section == 'publications' %}
+  {% assign folio_publications_label_id = 'folio-title' %}
+  {% assign folio_paper_group_heading = 'h2' %}
+  {% assign folio_paper_title_heading = 'h3' %}
+{% else %}
+  {% assign folio_publications_label_id = 'folio-publications-title' %}
+  {% assign folio_paper_group_heading = 'h3' %}
+  {% assign folio_paper_title_heading = 'h4' %}
+{% endif %}
+<section id="publications" class="folio-section" aria-labelledby="{{ folio_publications_label_id }}">
+  {% unless folio_section == 'publications' %}
+  <h2 id="folio-publications-title" class="folio-section-heading"><i class="fa-solid fa-book-open folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.publications | escape }}</h2>
+  {% endunless %}
+  {% for year in folio_years %}
+    {% assign folio_papers = folio_published | where: 'year', year %}
+    <{{ folio_paper_group_heading }} class="folio-pub-year">{{ year | escape }}</{{ folio_paper_group_heading }}>
+    <ul class="folio-paper-list">
+      {% for paper in folio_papers %}
+      {% assign folio_paper_prefix = paper.title | slice: 0, 7 %}
+      <li class="folio-paper"{% if folio_paper_prefix == 'SecFSM:' %} id="paper-secfsm"{% endif %}>
+        <{{ folio_paper_title_heading }} class="folio-paper-title">{{ paper.title | escape }}</{{ folio_paper_title_heading }}>
+        <p class="folio-paper-authors">{{ paper.authors | escape | replace: 'Ziteng Hu', '<strong>Ziteng Hu</strong>' }}</p>
+        <p class="folio-meta"><cite>{{ paper.venue | escape }}</cite>, {{ paper.year | escape }}{% if paper.details %}, {{ paper.details | escape }}{% endif %}.{% if paper.ccf %} <span class="folio-badge">{{ paper.ccf | escape }}</span>{% endif %}</p>
+        {% if paper.links.size > 0 %}
+        <p class="folio-links">
+          {% for link in paper.links %}
+          <a href="{{ link.url | escape }}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> {{ link.label[folio_lang] | escape }}</a>
+          {% endfor %}
+        </p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+  {% if folio_manuscripts.size > 0 %}
+  <div id="manuscripts">
+    <{{ folio_paper_group_heading }} class="folio-pub-year"><i class="fa-solid fa-file-lines folio-inline-icon" aria-hidden="true"></i> {{ folio_ui.manuscripts | escape }}</{{ folio_paper_group_heading }}>
+    <ul class="folio-paper-list">
+      {% for paper in folio_manuscripts %}
+      <li class="folio-paper">
+        <{{ folio_paper_title_heading }} class="folio-paper-title">{{ paper.title | escape }}</{{ folio_paper_title_heading }}>
+        <p class="folio-paper-authors">{{ paper.authors | escape | replace: 'Ziteng Hu', '<strong>Ziteng Hu</strong>' }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  {% if folio_section == 'home' %}
+  <p class="folio-section-link"><a href="{{ folio_publications_url | relative_url }}">{% if folio_lang == 'zh' %}打开论文页面{% else %}Open the publications page{% endif %} <span aria-hidden="true">→</span></a></p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if folio_section == 'home' or folio_section == 'cv' or folio_section == 'software' %}
+<section id="software" class="folio-section" aria-labelledby="{% if folio_section == 'software' %}folio-title{% else %}folio-software-title{% endif %}">
+  {% unless folio_section == 'software' %}
+  <h2 id="folio-software-title" class="folio-section-heading"><i class="fa-solid fa-code folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.software | escape }}</h2>
+  {% endunless %}
+  {% for item in folio_profile.software %}
+  <article class="folio-software">
+    {% if folio_section == 'software' %}
+    <h2 class="folio-software-name"><a href="{{ item.url | escape }}">{{ item.name | escape }}</a></h2>
+    {% else %}
+    <h3 class="folio-software-name"><a href="{{ item.url | escape }}">{{ item.name | escape }}</a></h3>
+    {% endif %}
+    <p class="folio-meta">{{ item.tagline[folio_lang] | escape }}</p>
+    <p>{{ item.description[folio_lang] | escape }}</p>
+    {% if folio_section == 'software' or folio_section == 'cv' %}
+      <p>{{ item.details[folio_lang] | escape }}</p>
+    {% endif %}
+    <p class="folio-links">
+      <a href="{{ item.url | escape }}"><i class="fa-brands fa-github" aria-hidden="true"></i> {{ folio_ui.project | escape }}</a>
+      <a href="{{ item.docs | escape }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> {{ folio_ui.documentation | escape }}</a>
+      <a href="{{ item.downloads | escape }}"><i class="fa-solid fa-download" aria-hidden="true"></i> {{ folio_ui.downloads | escape }}</a>
     </p>
-  </section>
+  </article>
+  {% endfor %}
+  {% if folio_section == 'home' %}
+  <p class="folio-section-link"><a href="{{ folio_software_url | relative_url }}">{% if folio_lang == 'zh' %}查看软件项目详情{% else %}Software project details{% endif %} <span aria-hidden="true">→</span></a></p>
   {% endif %}
+</section>
+{% endif %}
 
-  {% if section == 'home' or section == 'research' or section == 'cv' %}
-  <section id="research-interests">
-    <h2><i class="fa-solid fa-microchip academic-section-icon" aria-hidden="true"></i>{{ ui.research | escape }}</h2>
-    <ul class="academic-topics">{% for item in profile.interests %}<li>{{ item[lang] | escape }}</li>{% endfor %}</ul>
-  </section>
-  {% endif %}
+{% if folio_section == 'home' or folio_section == 'cv' or folio_section == 'research' %}
+<section id="{% if folio_section == 'research' %}research-experience{% else %}background{% endif %}" class="folio-section" aria-labelledby="folio-background-title">
+  <h2 id="folio-background-title" class="folio-section-heading"><i class="fa-solid {% if folio_section == 'research' %}fa-flask{% else %}fa-graduation-cap{% endif %} folio-section-icon academic-section-icon" aria-hidden="true"></i> {% if folio_section == 'research' %}{{ folio_ui.experience | escape }}{% else %}{{ folio_background_label | escape }}{% endif %}</h2>
+  <div{% unless folio_section == 'research' %} class="folio-background-grid"{% endunless %}>
+    {% unless folio_section == 'research' %}
+    <div id="education">
+      <h3>{{ folio_ui.education | escape }}</h3>
+      <ul class="folio-timeline">
+        {% for item in folio_profile.education %}
+        <li>
+          <span class="folio-date">{{ item.dates[folio_lang] | escape }}</span>
+          <div>
+            <h4>{{ item.institution[folio_lang] | escape }}</h4>
+            <p>{{ item.degree[folio_lang] | escape }}</p>
+            {% if item.advisor %}
+            <p class="folio-meta">{{ folio_ui.advisor | escape }}: {{ item.advisor[folio_lang] | escape }}</p>
+            {% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endunless %}
+    <div{% unless folio_section == 'research' %} id="research-experience"{% endunless %}>
+      {% unless folio_section == 'research' %}<h3>{{ folio_ui.experience | escape }}</h3>{% endunless %}
+      <ul class="folio-timeline">
+        {% for item in folio_profile.experience %}
+        <li>
+          <span class="folio-date">{{ item.dates[folio_lang] | escape }}</span>
+          <div>
+            {% if folio_section == 'research' %}<h3>{{ item.title[folio_lang] | escape }}</h3>{% else %}<h4>{{ item.title[folio_lang] | escape }}</h4>{% endif %}
+            <p class="folio-meta">{{ item.institution[folio_lang] | escape }}</p>
+            {% if folio_section != 'home' %}
+            <ul class="folio-experience-details">
+              {% for detail in item.details %}
+              <li>{{ detail[folio_lang] | escape }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endif %}
 
-  {% if section == 'cv' %}
-  <section id="education">
-    <h2><i class="fa-solid fa-graduation-cap academic-section-icon" aria-hidden="true"></i>{{ ui.education | escape }}</h2>
-    {% for item in profile.education %}
-    <article class="academic-entry">
-      <h3>{{ item.institution[lang] | escape }}</h3>
-      <p class="academic-meta">{{ item.dates[lang] | escape }}</p>
-      <p>{{ item.degree[lang] | escape }}{% if item.advisor %}<br>{{ ui.advisor | escape }}: {{ item.advisor[lang] | escape }}{% endif %}</p>
-    </article>
+{% if folio_section == 'home' or folio_section == 'cv' %}
+<section id="service" class="folio-section" aria-labelledby="folio-service-title">
+  <h2 id="folio-service-title" class="folio-section-heading"><i class="fa-solid fa-clipboard-check folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.service | escape }}</h2>
+  <p id="academic-service" class="folio-service-label">{{ folio_ui.reviewer | escape }}</p>
+  <ul class="folio-service-list">
+    {% for item in folio_profile.service %}
+    <li>{{ item.name | escape }} <span class="folio-journal-abbr">({{ item.short | escape }})</span></li>
     {% endfor %}
-  </section>
-  {% endif %}
+  </ul>
+</section>
+{% endif %}
 
-  {% if section == 'research' or section == 'cv' %}
-  <section id="research-experience">
-    <h2><i class="fa-solid fa-flask academic-section-icon" aria-hidden="true"></i>{{ ui.experience | escape }}</h2>
-    {% for item in profile.experience %}
-    <article class="academic-entry">
-      <h3>{{ item.title[lang] | escape }}</h3>
-      <p class="academic-meta">{{ item.institution[lang] | escape }}<br>{{ item.dates[lang] | escape }}</p>
-      <ul>{% for detail in item.details %}<li>{{ detail[lang] | escape }}</li>{% endfor %}</ul>
-    </article>
+{% if folio_section == 'cv' %}
+<section id="patents" class="folio-section" aria-labelledby="folio-patents-title">
+  <h2 id="folio-patents-title" class="folio-section-heading"><i class="fa-solid fa-scroll folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.patents | escape }}</h2>
+  <ul>
+    {% for item in folio_profile.patents %}
+    <li>{{ item.title[folio_lang] | escape }} <span class="folio-meta">({{ item.status[folio_lang] | escape }})</span></li>
     {% endfor %}
-  </section>
-  {% endif %}
-
-  {% if section == 'home' or section == 'publications' or section == 'cv' %}
-  {% assign published = profile.publications | where: 'status', 'published' %}
-  <section id="publications">
-    <h2><i class="fa-solid fa-book-open academic-section-icon" aria-hidden="true"></i>{% if section == 'home' %}{{ ui.selected_publications | escape }}{% else %}{{ ui.publications | escape }}{% endif %}</h2>
-    {% if section == 'home' %}{% assign selected = published | slice: 0, 1 %}{% include academic/publications.html entries=selected %}
-    <p><a href="{% if lang == 'zh' %}{{ '/zh/publications/' | relative_url }}{% else %}{{ '/publications/' | relative_url }}{% endif %}">{{ ui.more_publications | escape }} &rarr;</a></p>
-    {% else %}{% include academic/publications.html entries=published %}{% endif %}
-  </section>
-  {% endif %}
-
-  {% if section == 'publications' or section == 'cv' %}
-  {% assign manuscripts = profile.publications | where: 'status', 'under_review' %}
-  {% if manuscripts.size > 0 %}
-  <section id="manuscripts">
-    <h2><i class="fa-solid fa-file-lines academic-section-icon" aria-hidden="true"></i>{{ ui.manuscripts | escape }}</h2>
-    {% include academic/publications.html entries=manuscripts %}
-  </section>
-  {% endif %}
-  {% endif %}
-
-  {% if section == 'home' or section == 'research' or section == 'cv' %}
-  <section id="research-funding">
-    <h2><i class="fa-solid fa-hand-holding-dollar academic-section-icon" aria-hidden="true"></i>{{ ui.funding | escape }}</h2>
-    {% for item in profile.funding %}
-    <article class="academic-entry">
-      <h3>{{ item.title[lang] | escape }}</h3>
-      <p>{{ item.program[lang] | escape }}</p>
-      <p class="academic-meta">{{ item.role[lang] | escape }}<span aria-hidden="true"> · </span>{{ ui.approved | escape }}</p>
-    </article>
+  </ul>
+</section>
+<section id="skills" class="folio-section" aria-labelledby="folio-skills-title">
+  <h2 id="folio-skills-title" class="folio-section-heading"><i class="fa-solid fa-screwdriver-wrench folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.skills | escape }}</h2>
+  <dl class="folio-skills">
+    {% for item in folio_profile.skills %}
+    <dt>{{ item.title[folio_lang] | escape }}</dt>
+    <dd>{{ item.details[folio_lang] | escape }}</dd>
     {% endfor %}
-  </section>
-  {% endif %}
+  </dl>
+</section>
+{% endif %}
 
-  {% if section == 'home' or section == 'software' or section == 'cv' %}
-  <section id="software">
-    <h2><i class="fa-solid fa-code academic-section-icon" aria-hidden="true"></i>{{ ui.software | escape }}</h2>
-    {% for item in profile.software %}
-    <article class="academic-entry academic-software">
-      <h3><a href="{{ item.url | escape }}">{{ item.name | escape }}</a></h3>
-      <p class="academic-meta">{{ item.tagline[lang] | escape }}</p>
-      <p>{{ item.description[lang] | escape }}</p>
-      {% if section == 'software' %}<p>{{ item.details[lang] | escape }}</p>{% endif %}
-      <p class="academic-links">
-        <a href="{{ item.url | escape }}"><i class="fa-solid fa-code" aria-hidden="true"></i>{{ ui.project | escape }}</a>
-        <a href="{{ item.docs | escape }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i>{{ ui.documentation | escape }}</a>
-        <a href="{{ item.downloads | escape }}"><i class="fa-solid fa-download" aria-hidden="true"></i>{{ ui.downloads | escape }}</a>
-      </p>
-    </article>
-    {% endfor %}
-  </section>
-  {% endif %}
-
-  {% if section == 'home' or section == 'cv' %}
-  <section id="honors">
-    <h2><i class="fa-solid fa-trophy academic-section-icon" aria-hidden="true"></i>{{ ui.honors | escape }}</h2>
-    <ul class="academic-awards">{% for item in profile.awards %}{% if section == 'cv' or forloop.index <= 2 %}<li><strong>{{ item.dates | escape }}</strong> — {{ item.title[lang] | escape }}</li>{% endif %}{% endfor %}</ul>
-  </section>
-  {% endif %}
-
-  {% if section == 'cv' %}
-  <section id="patents">
-    <h2><i class="fa-solid fa-scroll academic-section-icon" aria-hidden="true"></i>{{ ui.patents | escape }}</h2>
-    <ul>{% for item in profile.patents %}<li>{{ item.title[lang] | escape }}<br><span class="academic-meta">{{ item.status[lang] | escape }}</span></li>{% endfor %}</ul>
-  </section>
-  {% endif %}
-
-  {% if section == 'home' or section == 'cv' %}
-  <section id="academic-service">
-    <h2><i class="fa-solid fa-clipboard-check academic-section-icon" aria-hidden="true"></i>{{ ui.service | escape }}</h2>
-    <p>{{ ui.reviewer | escape }}:</p>
-    <ul>{% for item in profile.service %}<li>{{ item.name | escape }} ({{ item.short | escape }})</li>{% endfor %}</ul>
-  </section>
-  {% endif %}
-
-  {% if section == 'cv' %}
-  <section id="skills">
-    <h2><i class="fa-solid fa-screwdriver-wrench academic-section-icon" aria-hidden="true"></i>{{ ui.skills | escape }}</h2>
-    <ul>{% for item in profile.skills %}<li><strong>{{ item.title[lang] | escape }}:</strong> {{ item.details[lang] | escape }}</li>{% endfor %}</ul>
-  </section>
-  {% endif %}
-
-  {% if section == 'home' or section == 'cv' %}<p class="academic-personal">{{ profile.basics.personal[lang] | escape }}</p>{% endif %}
-  <p class="academic-updated">{{ ui.updated | escape }}: {{ profile.updated | escape }}</p>
-</div>
+{% if folio_section == 'home' or folio_section == 'cv' %}
+<p class="folio-personal">{{ folio_profile.basics.personal[folio_lang] | escape }}</p>
+{% endif %}
+<p class="folio-updated folio-meta">{{ folio_ui.updated | escape }} <time datetime="{{ folio_profile.updated | escape }}">{{ folio_profile.updated | escape }}</time></p>

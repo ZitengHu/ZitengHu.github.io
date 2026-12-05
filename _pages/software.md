@@ -1,7 +1,7 @@
 ---
 title: "Software"
 permalink: /software/
-author_profile: true
+layout: folio
 profile_language: en
 profile_section: software
 language_alternate: /zh/software/

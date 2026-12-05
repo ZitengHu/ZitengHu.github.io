@@ -1,7 +1,7 @@
 ---
 title: "Research"
 permalink: /research/
-author_profile: true
+layout: folio
 profile_language: en
 profile_section: research
 language_alternate: /zh/research/

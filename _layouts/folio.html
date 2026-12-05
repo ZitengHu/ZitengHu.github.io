@@ -1,0 +1,84 @@
+---
+---
+{% assign lang = page.profile_language | default: 'en' %}
+{% assign section = page.profile_section | default: 'home' %}
+{% if lang == 'zh' %}
+  {% assign html_lang = 'zh-CN' %}
+  {% assign home_path = '/zh/' %}
+  {% assign rail_name = site.data.cv.basics.name_zh %}
+  {% assign role = '杭州电子科技大学 · 博士研究生' %}
+  {% assign skip_label = '跳到正文' %}
+  {% assign nav_label = '站内导航' %}
+  {% assign theme_label = '深色模式' %}
+  {% assign alt_label = 'English' %}
+  {% assign alt_lang = 'en' %}
+  {% assign top_label = '回到顶部' %}
+{% else %}
+  {% assign html_lang = 'en' %}
+  {% assign home_path = '/' %}
+  {% assign rail_name = site.data.cv.basics.name %}
+  {% assign role = 'Ph.D. student · HDU' %}
+  {% assign skip_label = 'Skip to content' %}
+  {% assign nav_label = 'Profile navigation' %}
+  {% assign theme_label = 'Dark mode' %}
+  {% assign alt_label = '中文' %}
+  {% assign alt_lang = 'zh-CN' %}
+  {% assign top_label = 'Back to top' %}
+{% endif %}
+<!doctype html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="alternate" hreflang="{{ alt_lang }}" href="{{ page.language_alternate | absolute_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/images/initials.svg' | relative_url }}">
+  <script>
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem("theme"); } catch {}
+      const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+      if (dark) document.documentElement.dataset.theme = "dark";
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/fontawesome.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}">
+  <script src="{{ '/assets/js/folio.js' | relative_url }}" defer></script>
+</head>
+<body class="folio">
+  <a class="folio-skip" href="#main-content">{{ skip_label }}</a>
+  <div id="top" class="folio-shell">
+    <aside class="folio-rail">
+      <div class="folio-identity">
+        <span class="folio-monogram" aria-hidden="true">ZH</span>
+        <div>
+          <a class="folio-rail-name" href="{{ home_path | relative_url }}">{{ rail_name | escape }}</a>
+          <p class="folio-rail-role">{{ role }}</p>
+        </div>
+      </div>
+      <nav class="folio-nav" aria-label="{{ nav_label }}">
+        {% for item in site.data.folio_nav %}
+          {% if section == 'home' or section == 'cv' or section == item.id %}
+            {% assign target_base = '' %}
+          {% else %}
+            {% assign target_base = home_path | relative_url %}
+          {% endif %}
+          <a href="{{ target_base }}#{{ item.id }}"{% if section == item.id %} aria-current="location"{% elsif item.id == 'about' and section == 'home' %} aria-current="location"{% endif %}>
+            <i class="fa-solid fa-{{ item.icon }}" aria-hidden="true"></i><span>{{ item[lang] | escape }}</span>
+          </a>
+        {% endfor %}
+      </nav>
+      <div class="folio-controls">
+        <a class="folio-lang" href="{{ page.language_alternate | relative_url }}" lang="{{ alt_lang }}" hreflang="{{ alt_lang }}"><i class="fa-solid fa-language" aria-hidden="true"></i> {{ alt_label }}</a>
+        <button class="folio-theme" type="button" aria-pressed="false" hidden><i class="fa-solid fa-moon" aria-hidden="true"></i> {{ theme_label }}</button>
+      </div>
+    </aside>
+    <main id="main-content" class="folio-main" tabindex="-1">
+      <div class="folio-content">{{ content }}</div>
+      <footer class="folio-footer">
+        <div><span>© {{ site.time | date: '%Y' }} {{ rail_name | escape }}</span><a href="#top">{{ top_label }} <span aria-hidden="true">↑</span></a></div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

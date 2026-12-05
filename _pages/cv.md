@@ -1,7 +1,7 @@
 ---
 title: "Curriculum Vitae"
 permalink: /cv/
-author_profile: true
+layout: folio
 profile_language: en
 profile_section: cv
 language_alternate: /zh/cv/

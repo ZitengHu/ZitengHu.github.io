@@ -1,7 +1,7 @@
 ---
 title: "胡子腾 / Ziteng Hu"
 permalink: /zh/
-author_profile: true
+layout: folio
 profile_language: zh
 profile_section: home
 language_alternate: /

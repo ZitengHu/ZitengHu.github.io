@@ -1,7 +1,7 @@
 ---
 title: "个人简历"
 permalink: /zh/cv/
-author_profile: true
+layout: folio
 profile_language: zh
 profile_section: cv
 language_alternate: /cv/
