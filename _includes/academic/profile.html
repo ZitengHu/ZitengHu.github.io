@@ -52,7 +52,10 @@
     </nav>
   </div>
   {% if folio_section == 'home' %}
-    {% include academic/chip-mark.html %}
+    <img class="folio-portrait"
+      src="{{ '/images/ziteng-hu.jpg' | relative_url }}"
+      alt="{% if folio_lang == 'zh' %}胡子腾的照片{% else %}Portrait of Ziteng Hu{% endif %}"
+      width="960" height="1440">
   {% endif %}
 </section>
 {% else %}

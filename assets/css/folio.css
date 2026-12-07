@@ -321,18 +321,17 @@ html[lang^="zh"] .folio-hero h1 {
   margin-top: .5rem;
 }
 
-.folio-chip {
-  align-self: center;
-  width: min(100%, 17rem);
-  margin-inline: auto;
-  color: var(--accent);
-}
-
-.folio-chip :is(svg, img),
-:is(svg, img).folio-chip {
+.folio-portrait {
   display: block;
-  max-width: 100%;
+  align-self: center;
+  width: min(100%, 15rem);
   height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 38%;
+  margin-inline: auto;
+  border: 1px solid var(--rule);
+  border-radius: .9rem;
 }
 
 .folio-actions,
@@ -716,12 +715,6 @@ html[lang^="zh"] .folio-section-heading {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .folio-chip {
-    justify-self: start;
-    width: min(48vw, 10rem);
-    margin-inline: 0;
-  }
-
   .folio-background-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -760,7 +753,7 @@ html[lang^="zh"] .folio-section-heading {
     display: block;
   }
 
-  .folio :is(.folio-rail, .folio-chip, .folio-skip) {
+  .folio :is(.folio-rail, .folio-portrait, .folio-skip) {
     display: none;
   }
 
@@ -795,73 +788,6 @@ html[lang^="zh"] .folio-section-heading {
     border: 0;
     background: transparent;
   }
-}
-
-/* Hardware motif for the profile header. */
-.folio-chip {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  max-width: 15rem;
-  overflow: hidden;
-  border: 1px solid #365950;
-  border-radius: .95rem;
-  background-color: #163d36;
-  background-image:
-    radial-gradient(circle, #87b59a55 .8px, transparent 1px),
-    repeating-linear-gradient(135deg, transparent 0 26px, #a5c39b18 26px 27px, transparent 27px 34px),
-    linear-gradient(140deg, #28584a, #112f2d 72%);
-  background-size: 12px 12px, auto, auto;
-}
-.folio-chip::before {
-  position: absolute;
-  inset: 8%;
-  border: 1px solid #8cab7c45;
-  border-radius: .5rem;
-  content: "";
-}
-.folio-package {
-  position: relative;
-  width: 51%;
-  aspect-ratio: 1;
-  transform: rotate(-13deg);
-  background: #152b28;
-  outline: 1px solid #9cae87;
-  box-shadow: 5px 9px 12px #061a1777;
-}
-.folio-pins { position: absolute; }
-.folio-pins-x {
-  inset: 7% -10%;
-  background: repeating-linear-gradient(to bottom, #d6b685 0 3%, transparent 3% 8%);
-}
-.folio-pins-y {
-  inset: -10% 7%;
-  background: repeating-linear-gradient(to right, #d6b685 0 3%, transparent 3% 8%);
-}
-.folio-silicon {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template: 3fr 1fr / 2fr 3fr;
-  gap: 5%;
-  padding: 13%;
-  border: .28rem solid #19342c;
-  outline: 1px solid #9baf91;
-  background: linear-gradient(130deg, #7f9b78, #416458);
-}
-.folio-die-bank,
-.folio-die-cache {
-  border: 1px solid #c4d5a750;
-  background: repeating-linear-gradient(0deg, #648670 0 2px, #304d43 2px 4px);
-}
-.folio-die-core {
-  border: 1px solid #d8bb7b;
-  background: repeating-linear-gradient(90deg, #b99b62 0 2px, transparent 2px 6px),
-              repeating-linear-gradient(0deg, #e4cf99 0 2px, #967b50 2px 6px);
-}
-.folio-die-io {
-  background: repeating-linear-gradient(90deg, #587d6c 0 15%, #b9be8a 15% 20%);
 }
 
 .folio-footer > div {
@@ -918,7 +844,11 @@ html[data-theme="dark"] .folio .fa-code { color: #82dbca; }
 @media (max-width: 34rem) {
   .folio-hero:not(.folio-hero--detail) { position: relative; }
   .folio-hero:not(.folio-hero--detail) h1 { padding-inline-end: 4.8rem; }
-  .folio-chip { position: absolute; top: 3.1rem; right: 0; width: 4.15rem; border-radius: .48rem; }
-  .folio-chip::before { border-radius: .2rem; }
-  .folio-silicon { border-width: .1rem; }
+  .folio-portrait {
+    position: absolute;
+    top: 3.1rem;
+    inset-inline-end: 0;
+    width: 4.15rem;
+    border-radius: .45rem;
+  }
 }
