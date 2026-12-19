@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-19",
   "basics": {
     "name": "Ziteng Hu",
     "name_zh": "胡子腾",
@@ -42,13 +42,14 @@
       "updated": "Last updated",
       "about": "About Me",
       "under_review": "Manuscript under review",
+      "accepted": "Accepted",
       "approved": "Approved"
     },
     "zh": {
       "research": "研究方向",
       "education": "教育经历",
       "experience": "科研经历",
-      "publications": "发表论文",
+      "publications": "论文成果",
       "selected_publications": "代表性论文",
       "manuscripts": "在审论文",
       "funding": "科研项目",
@@ -66,6 +67,7 @@
       "updated": "更新日期",
       "about": "个人简介",
       "under_review": "在审稿件",
+      "accepted": "已录用",
       "approved": "已获批立项"
     }
   },
@@ -264,7 +266,10 @@
     {
       "title": "When LLMs Over-Answer: Measuring and Mitigating Quality Issues in LLM-Based Hardware Description Language Question Answering",
       "authors": "Ziteng Hu, Jiachi Chen, Wenhao Lv, et al.",
-      "status": "under_review",
+      "anchor": "paper-over-answer",
+      "venue": "IEEE/ACM International Conference on Software Engineering (ICSE)",
+      "year": "2027",
+      "status": "accepted",
       "links": []
     }
   ],

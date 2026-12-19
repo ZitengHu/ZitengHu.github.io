@@ -107,7 +107,7 @@
     <article class="folio-research-card">
       <h3>硬件描述语言问答</h3>
       <p>与浙江大学合作测量 HDL 问答中的过度回答现象，探索提升回答相关性与简洁性的方法。</p>
-      <p class="folio-links"><a href="{{ folio_publication_anchor_prefix }}#manuscripts">相关在审论文 <span aria-hidden="true">→</span></a></p>
+      <p class="folio-links"><a href="{{ folio_publication_anchor_prefix }}#paper-over-answer">ICSE 2027 论文 <span aria-hidden="true">→</span></a></p>
     </article>
     {% else %}
     <article class="folio-research-card">
@@ -123,7 +123,7 @@
     <article class="folio-research-card">
       <h3>HDL Question Answering</h3>
       <p>Joint work with Zhejiang University measured over-answering and explored ways to make HDL answers more relevant and concise.</p>
-      <p class="folio-links"><a href="{{ folio_publication_anchor_prefix }}#manuscripts">Related manuscript under review <span aria-hidden="true">→</span></a></p>
+      <p class="folio-links"><a href="{{ folio_publication_anchor_prefix }}#paper-over-answer">ICSE 2027 paper <span aria-hidden="true">→</span></a></p>
     </article>
     {% endif %}
   </div>
@@ -148,7 +148,9 @@
 
 {% if folio_section == 'home' or folio_section == 'cv' or folio_section == 'publications' %}
 {% assign folio_published = folio_profile.publications | where: 'status', 'published' %}
-{% assign folio_years = folio_published | map: 'year' | uniq | sort | reverse %}
+{% assign folio_accepted = folio_profile.publications | where: 'status', 'accepted' %}
+{% assign folio_publications = folio_published | concat: folio_accepted %}
+{% assign folio_years = folio_publications | map: 'year' | uniq | sort | reverse %}
 {% assign folio_manuscripts = folio_profile.publications | where: 'status', 'under_review' %}
 {% if folio_section == 'publications' %}
   {% assign folio_publications_label_id = 'folio-title' %}
@@ -164,15 +166,15 @@
   <h2 id="folio-publications-title" class="folio-section-heading"><i class="fa-solid fa-book-open folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.publications | escape }}</h2>
   {% endunless %}
   {% for year in folio_years %}
-    {% assign folio_papers = folio_published | where: 'year', year %}
+    {% assign folio_papers = folio_publications | where: 'year', year %}
     <{{ folio_paper_group_heading }} class="folio-pub-year">{{ year | escape }}</{{ folio_paper_group_heading }}>
     <ul class="folio-paper-list">
       {% for paper in folio_papers %}
       {% assign folio_paper_prefix = paper.title | slice: 0, 7 %}
-      <li class="folio-paper"{% if folio_paper_prefix == 'SecFSM:' %} id="paper-secfsm"{% endif %}>
+      <li class="folio-paper"{% if folio_paper_prefix == 'SecFSM:' %} id="paper-secfsm"{% elsif paper.anchor %} id="{{ paper.anchor | escape }}"{% endif %}>
         <{{ folio_paper_title_heading }} class="folio-paper-title">{{ paper.title | escape }}</{{ folio_paper_title_heading }}>
         <p class="folio-paper-authors">{{ paper.authors | escape | replace: 'Ziteng Hu', '<strong>Ziteng Hu</strong>' }}</p>
-        <p class="folio-meta"><cite>{{ paper.venue | escape }}</cite>, {{ paper.year | escape }}{% if paper.details %}, {{ paper.details | escape }}{% endif %}.{% if paper.ccf %} <span class="folio-badge">{{ paper.ccf | escape }}</span>{% endif %}</p>
+        <p class="folio-meta"><cite>{{ paper.venue | escape }}</cite>, {{ paper.year | escape }}{% if paper.details %}, {{ paper.details | escape }}{% endif %}.{% if paper.ccf %} <span class="folio-badge">{{ paper.ccf | escape }}</span>{% endif %}{% if paper.status == 'accepted' %} <span class="folio-badge">{{ folio_ui.accepted | escape }}</span>{% endif %}</p>
         {% if paper.links.size > 0 %}
         <p class="folio-links">
           {% for link in paper.links %}
