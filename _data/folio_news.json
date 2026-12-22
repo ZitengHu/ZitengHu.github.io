@@ -1,0 +1,81 @@
+[
+  {
+    "month": "2026-12",
+    "icon": "file-circle-check",
+    "first_author": true,
+    "url": "#paper-over-answer",
+    "label": {
+      "en": "When LLMs Over-Answer",
+      "zh": "《When LLMs Over-Answer》"
+    },
+    "after": {
+      "en": " was accepted to ICSE 2027.",
+      "zh": "获 ICSE 2027 录用。"
+    }
+  },
+  {
+    "month": "2026-12",
+    "icon": "flask",
+    "url": "#research-funding",
+    "before": {
+      "en": "The project ",
+      "zh": "研究项目"
+    },
+    "label": {
+      "en": "LLM-Driven Adaptive Detection of Hardware Trojans",
+      "zh": "《大模型驱动的硬件木马自适应检测方法研究》"
+    },
+    "after": {
+      "en": " was listed for proposed funding in the 2027 Zhejiang Xinmiao Program.",
+      "zh": "列入 2027 年度浙江省自然科学基金新苗项目拟资助名单。"
+    }
+  },
+  {
+    "month": "2026-11",
+    "icon": "award",
+    "url": "https://www.hdu.edu.cn/news/2026/1105/c7517a302644/page.htm",
+    "before": {
+      "en": "Selected for the ",
+      "zh": "入选"
+    },
+    "label": {
+      "en": "CAST Young Science and Technology Talent Development Program (Doctoral Track)",
+      "zh": "中国科协青年科技人才培育工程博士生专项计划"
+    },
+    "after": {
+      "en": ".",
+      "zh": "。"
+    }
+  },
+  {
+    "month": "2026-11",
+    "icon": "code-branch",
+    "url": "https://github.com/Chip-Security-Lab/CSL-AI4EDA/releases",
+    "before": {
+      "en": "Our lab released public previews of ",
+      "zh": "实验室发布了 "
+    },
+    "label": {
+      "en": "CSL-AI4EDA",
+      "zh": "CSL-AI4EDA"
+    },
+    "after": {
+      "en": ", a suite of AI-assisted chip design tools.",
+      "zh": " 芯片设计辅助插件的公开试用版。"
+    }
+  },
+  {
+    "month": "2026-04",
+    "icon": "book-open",
+    "first_author": true,
+    "url": "https://meri.hdu.edu.cn/2026/0409/c13435a291070/page.htm",
+    "label": {
+      "en": "SecFSM",
+      "zh": "SecFSM"
+    },
+    "after": {
+      "en": " was featured in HDU news following publication in IEEE TDSC.",
+      "zh": "发表于 IEEE TDSC，获杭电微电子研究院报道。"
+    }
+  }
+]

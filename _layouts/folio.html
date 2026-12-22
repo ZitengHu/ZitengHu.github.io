@@ -42,7 +42,7 @@
     })();
   </script>
   <link rel="stylesheet" href="{{ '/assets/css/fontawesome.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script src="{{ '/assets/js/folio.js' | relative_url }}" defer></script>
 </head>
 <body class="folio">
@@ -58,7 +58,9 @@
       </div>
       <nav class="folio-nav" aria-label="{{ nav_label }}">
         {% for item in site.data.folio_nav %}
-          {% if section == 'home' or section == 'cv' or section == item.id %}
+          {% if section == 'home' or section == item.id %}
+            {% assign target_base = '' %}
+          {% elsif section == 'cv' and item.home_only != true %}
             {% assign target_base = '' %}
           {% else %}
             {% assign target_base = home_path | relative_url %}

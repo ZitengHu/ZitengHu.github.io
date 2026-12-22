@@ -2,6 +2,11 @@
   en: About
   zh: 个人简介
   icon: user
+- id: news
+  en: News
+  zh: 近期动态
+  icon: newspaper
+  home_only: true
 - id: awards
   en: Awards
   zh: 荣誉奖励

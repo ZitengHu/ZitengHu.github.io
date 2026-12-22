@@ -8,24 +8,31 @@
 }
 
 .folio {
-  --paper: #faf8f1;
-  --ink: #1b2a27;
-  --muted: #4f5e57;
-  --rule: #dcded2;
-  --wash: #f0f1e8;
-  --accent: #155d4c;
-  --accent-strong: #0e4338;
-  --rail: #122d2d;
-  --rail-ink: #f5f4e7;
-  --rail-muted: #b9cfca;
-  --rail-rule: #35534f;
-  --rail-active: #24433f;
-  --rail-accent: #ade0ca;
-  --blue: #2d6695;
-  --violet: #7254a0;
-  --coral: #a44c35;
-  --green: #2b704f;
-  --amber: #875a19;
+  --paper: #f8f9fc;
+  --ink: #202b3d;
+  --muted: #526078;
+  --rule: #dde3ee;
+  --wash: #eef1f7;
+  --accent: #594a86;
+  --accent-strong: #403263;
+  --rail: #172235;
+  --rail-ink: #f5f6fc;
+  --rail-muted: #c1cce0;
+  --rail-rule: #394861;
+  --rail-active: #2b3a55;
+  --rail-accent: #c8c2fb;
+  --blue: #395f93;
+  --violet: #69529a;
+  --rose: #934662;
+  --indigo: #4b5997;
+  --plum: #834c7f;
+  --label-border: #d4dce9;
+  --ccf-ink: #365684;
+  --ccf-wash: #edf2fb;
+  --ccf-border: #cedbee;
+  --accepted-ink: #784568;
+  --accepted-wash: #f5ebf2;
+  --accepted-border: #e6d2e1;
   --font-text: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-display: Georgia, "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
   --rail-width: 15rem;
@@ -38,24 +45,31 @@
 }
 
 html[data-theme="dark"] .folio {
-  --paper: #182522;
-  --ink: #e9efe4;
-  --muted: #bdc9be;
-  --rule: #3c4b43;
-  --wash: #21312b;
-  --accent: #a3dabf;
-  --accent-strong: #ccebd8;
-  --rail: #112323;
-  --rail-ink: #f0f1e7;
-  --rail-muted: #b2c9c4;
-  --rail-rule: #304944;
-  --rail-active: #233c35;
-  --rail-accent: #b3e4cc;
-  --blue: #a1cdf4;
-  --violet: #cbb4f5;
-  --coral: #f4aa97;
-  --green: #a5dabb;
-  --amber: #edc57a;
+  --paper: #151e2d;
+  --ink: #edf1fb;
+  --muted: #bfcbe1;
+  --rule: #36445b;
+  --wash: #1e293c;
+  --accent: #cbbcf4;
+  --accent-strong: #e6dcff;
+  --rail: #111a2a;
+  --rail-ink: #f1f3fd;
+  --rail-muted: #b7c4da;
+  --rail-rule: #344059;
+  --rail-active: #26344e;
+  --rail-accent: #cdc5ff;
+  --blue: #a8c6f4;
+  --violet: #cdbaf4;
+  --rose: #f2afc9;
+  --indigo: #b7c1fb;
+  --plum: #dec0ef;
+  --label-border: #425471;
+  --ccf-ink: #bad1f7;
+  --ccf-wash: #23354e;
+  --ccf-border: #415779;
+  --accepted-ink: #ebbfda;
+  --accepted-wash: #34263a;
+  --accepted-border: #624765;
 }
 
 .folio *,
@@ -370,12 +384,12 @@ html[lang^="zh"] .folio-hero h1 {
 .folio-actions i,
 .folio-links i {
   margin-inline-end: .15rem;
-  color: var(--green);
+  color: var(--indigo);
 }
 
 .folio-actions .fa-envelope,
 .folio-links .fa-envelope {
-  color: var(--coral);
+  color: var(--rose);
 }
 
 .folio-actions .fa-github,
@@ -418,23 +432,23 @@ html[lang^="zh"] .folio-section-heading {
 }
 
 .folio-section-heading :is(.fa-award, .fa-trophy, .fa-medal) {
-  color: var(--amber);
+  color: var(--plum);
 }
 
 .folio-section-heading :is(.fa-microchip, .fa-layer-group, .fa-flask) {
   color: var(--blue);
 }
 
-.folio-section-heading :is(.fa-book, .fa-book-open, .fa-file-lines) {
+.folio-section-heading :is(.fa-book, .fa-book-open, .fa-file-lines, .fa-newspaper) {
   color: var(--violet);
 }
 
 .folio-section-heading :is(.fa-code, .fa-terminal, .fa-laptop-code) {
-  color: var(--green);
+  color: var(--indigo);
 }
 
 .folio-section-heading :is(.fa-graduation-cap, .fa-briefcase, .fa-building-columns) {
-  color: var(--coral);
+  color: var(--rose);
 }
 
 .folio-section :where(h3, h4) {
@@ -486,6 +500,75 @@ html[lang^="zh"] .folio-section-heading {
   grid-template-columns: minmax(5rem, .25fr) minmax(0, 1fr);
   gap: .2rem 1rem;
   align-items: baseline;
+}
+
+.folio-news-list {
+  padding: 0;
+  list-style: none;
+}
+
+.folio-news-list > li {
+  display: grid;
+  grid-template-columns: 4.35rem 1.55rem minmax(0, 1fr);
+  align-items: start;
+  gap: .8rem;
+  padding-block: .72rem;
+}
+
+.folio-news-list > li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.folio-news-date {
+  padding-top: .16rem;
+  color: var(--muted);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.folio-news-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 1.55rem;
+  block-size: 1.55rem;
+  margin-top: .03rem;
+  border-radius: .27rem;
+  background: var(--wash);
+  color: var(--violet);
+  font-size: .74rem;
+}
+
+.folio-news-icon :is(.fa-award, .fa-trophy, .fa-medal) {
+  color: var(--plum);
+}
+
+.folio-news-icon :is(.fa-file-circle-check, .fa-circle-check, .fa-hand-holding-dollar) {
+  color: var(--rose);
+}
+
+.folio-news-icon :is(.fa-code, .fa-laptop-code, .fa-terminal, .fa-microchip, .fa-flask, .fa-seedling) {
+  color: var(--blue);
+}
+
+.folio-news-copy {
+  min-width: 0;
+  color: var(--muted);
+  font-size: .94rem;
+  overflow-wrap: anywhere;
+}
+
+.folio-news-copy :is(a, strong) {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.folio-news-copy a:hover {
+  color: var(--accent-strong);
+}
+
+.folio-news-copy .folio-badge {
+  margin-inline-start: .25em;
 }
 
 .folio-project,
@@ -561,11 +644,49 @@ html[lang^="zh"] .folio-section-heading {
   font-size: .9rem;
 }
 
-.folio-badge {
+.folio-paper-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .32rem .65rem;
+  margin-top: .55rem;
+}
+
+.folio-paper-labels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem;
+}
+
+.folio .folio-badge {
   display: inline-block;
-  margin-inline-start: .3rem;
-  color: var(--accent);
+  padding: .03rem .4rem;
+  border: 1px solid var(--label-border);
+  border-radius: .25rem;
+  background: var(--wash);
+  color: var(--muted);
+  font-size: .73rem;
   font-weight: 650;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.folio .folio-badge--ccf {
+  border-color: var(--ccf-border);
+  background: var(--ccf-wash);
+  color: var(--ccf-ink);
+}
+
+.folio a.folio-badge--ccf:hover {
+  border-color: currentColor;
+  color: var(--ccf-ink);
+}
+
+.folio .folio-badge--status {
+  border-color: var(--accepted-border);
+  background: var(--accepted-wash);
+  color: var(--accepted-ink);
 }
 
 .folio-journal-abbr {
@@ -719,6 +840,22 @@ html[lang^="zh"] .folio-section-heading {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .folio-news-list > li {
+    grid-template-columns: 3.5rem 1.27rem minmax(0, 1fr);
+    gap: .5rem;
+  }
+
+  .folio-news-date {
+    font-size: .78rem;
+  }
+
+  .folio-news-icon {
+    inline-size: 1.27rem;
+    block-size: 1.27rem;
+    margin-top: .18rem;
+    font-size: .7rem;
+  }
+
   :is(.folio-awards, .folio-timeline) > li:has(> .folio-date:first-child) {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -738,10 +875,24 @@ html[lang^="zh"] .folio-section-heading {
 @media print {
   .folio,
   html[data-theme="dark"] .folio {
-    --ink: #1b2a27;
-    --muted: #4f5e57;
-    --accent: #155d4c;
-    --rule: #dcded2;
+    --ink: #202b3d;
+    --muted: #526078;
+    --accent: #594a86;
+    --accent-strong: #403263;
+    --rule: #dde3ee;
+    --wash: #eef1f7;
+    --blue: #395f93;
+    --violet: #69529a;
+    --rose: #934662;
+    --indigo: #4b5997;
+    --plum: #834c7f;
+    --label-border: #d4dce9;
+    --ccf-ink: #365684;
+    --ccf-wash: #edf2fb;
+    --ccf-border: #cedbee;
+    --accepted-ink: #784568;
+    --accepted-wash: #f5ebf2;
+    --accepted-border: #e6d2e1;
 
     background: white;
     color: var(--ink);
@@ -777,7 +928,7 @@ html[lang^="zh"] .folio-section-heading {
     break-after: avoid;
   }
 
-  .folio :is(.folio-paper, .folio-project, .folio-software, .folio-timeline > li) {
+  .folio :is(.folio-paper, .folio-project, .folio-software, .folio-timeline > li, .folio-news-list > li) {
     break-inside: avoid;
     background: transparent;
   }
@@ -815,29 +966,27 @@ html[lang^="zh"] .folio-section-heading {
   border-top: 3px solid var(--blue);
   border-radius: .3rem;
 }
-.folio-research-card:nth-child(2) { border-top-color: var(--green); }
+.folio-research-card:nth-child(2) { border-top-color: var(--indigo); }
 .folio-research-card:nth-child(3) { border-top-color: var(--violet); }
 .folio-research-card p { color: var(--muted); font-size: .9rem; }
 .folio-research-card a { font-size: .86rem; font-weight: 650; }
 .folio-research-card p:last-child { margin-top: auto; padding-top: .75rem; }
 .folio-section-link { margin-top: 1.1rem; font-size: .88rem; font-weight: 650; }
 .folio-inline-icon { margin-inline-end: .25em; font-size: .85em; }
-.folio .fa-clipboard-check, .folio .fa-file-lines, .folio .fa-language { color: #a83d67; }
-.folio .fa-graduation-cap, .folio .fa-screwdriver-wrench, .folio .fa-id-card { color: #514bac; }
-.folio .fa-hand-holding-dollar, .folio .fa-download { color: var(--green); }
-.folio .fa-book-open, .folio .fa-arrow-up-right-from-square { color: var(--violet); }
-.folio .fa-scroll { color: var(--amber); }
-.folio .fa-code { color: #006f69; }
-html[data-theme="dark"] .folio :is(.fa-clipboard-check, .fa-file-lines, .fa-language) { color: #f1a5c0; }
-html[data-theme="dark"] .folio :is(.fa-graduation-cap, .fa-screwdriver-wrench, .fa-id-card) { color: #c1b9ff; }
-html[data-theme="dark"] .folio .fa-code { color: #82dbca; }
-.folio .folio-rail .fa-user { color: #a6dfcb; }
-.folio .folio-rail :is(.fa-trophy, .fa-sun) { color: #edc57a; }
-.folio .folio-rail .fa-microchip { color: #a1cdf4; }
-.folio .folio-rail .fa-book-open { color: #cbb4f5; }
-.folio .folio-rail .fa-code { color: #82dbca; }
-.folio .folio-rail .fa-graduation-cap { color: #ffb399; }
-.folio .folio-rail :is(.fa-clipboard-check, .fa-language) { color: #f1a5c0; }
+.folio :is(.fa-clipboard-check, .fa-file-lines, .fa-language) { color: var(--rose); }
+.folio :is(.fa-graduation-cap, .fa-screwdriver-wrench, .fa-id-card) { color: var(--indigo); }
+.folio :is(.fa-hand-holding-dollar, .fa-download) { color: var(--indigo); }
+.folio :is(.fa-book-open, .fa-arrow-up-right-from-square) { color: var(--violet); }
+.folio .fa-scroll { color: var(--plum); }
+.folio .fa-code { color: var(--blue); }
+.folio .folio-rail .fa-user { color: #c3bdf9; }
+.folio .folio-rail .fa-newspaper { color: #b7c7ed; }
+.folio .folio-rail :is(.fa-trophy, .fa-sun) { color: #dec0ef; }
+.folio .folio-rail .fa-microchip { color: #a8c6f4; }
+.folio .folio-rail .fa-book-open { color: #cdbaf4; }
+.folio .folio-rail .fa-code { color: #a9bafb; }
+.folio .folio-rail .fa-graduation-cap { color: #f2afc9; }
+.folio .folio-rail :is(.fa-clipboard-check, .fa-language) { color: #f3abc9; }
 @media (max-width: 48rem) {
   .folio-main [id] { scroll-margin-top: 7.15rem; }
 }

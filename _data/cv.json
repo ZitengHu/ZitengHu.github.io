@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "basics": {
     "name": "Ziteng Hu",
     "name_zh": "胡子腾",
@@ -43,6 +43,9 @@
       "about": "About Me",
       "under_review": "Manuscript under review",
       "accepted": "Accepted",
+      "news": "News",
+      "first_author": "First author",
+      "ccf_rating": "CCF venue classification",
       "approved": "Approved"
     },
     "zh": {
@@ -68,6 +71,9 @@
       "about": "个人简介",
       "under_review": "在审稿件",
       "accepted": "已录用",
+      "news": "近期动态",
+      "first_author": "第一作者",
+      "ccf_rating": "CCF 会议或期刊分类",
       "approved": "已获批立项"
     }
   },
@@ -219,6 +225,7 @@
       "year": "2026",
       "status": "published",
       "ccf": "CCF A",
+      "ccf_url": "https://www.ccf.org.cn/c/2017-03-13/586137.shtml",
       "links": [
         {
           "label": {
@@ -236,6 +243,8 @@
       "year": "2026",
       "details": "117: 104760",
       "status": "published",
+      "ccf": "CCF C",
+      "ccf_url": "https://www.ccf.org.cn/c/2017-03-17/588388.shtml",
       "links": [
         {
           "label": {
@@ -270,6 +279,8 @@
       "venue": "IEEE/ACM International Conference on Software Engineering (ICSE)",
       "year": "2027",
       "status": "accepted",
+      "ccf": "CCF A",
+      "ccf_url": "https://www.ccf.org.cn/c/2017-03-15/587317.shtml",
       "links": []
     }
   ],

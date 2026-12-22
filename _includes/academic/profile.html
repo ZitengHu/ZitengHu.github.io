@@ -66,6 +66,26 @@
 </header>
 {% endif %}
 
+{% if folio_section == 'home' and site.data.folio_news.size > 0 %}
+<section id="news" class="folio-section" aria-labelledby="folio-news-title">
+  <h2 id="folio-news-title" class="folio-section-heading"><i class="fa-solid fa-newspaper folio-section-icon" aria-hidden="true"></i> {{ folio_ui.news | escape }}</h2>
+  <ul class="folio-news-list">
+    {% for item in site.data.folio_news %}
+    <li>
+      <time class="folio-news-date" datetime="{{ item.month | escape }}">{{ item.month | replace: '-', '.' | escape }}</time>
+      <span class="folio-news-icon" aria-hidden="true"><i class="fa-solid fa-{{ item.icon | escape }}"></i></span>
+      <div class="folio-news-copy">
+        {{ item.before[folio_lang] | escape -}}
+        <a href="{{ item.url | escape }}">{{ item.label[folio_lang] | escape }}</a>
+        {%- if item.first_author %} <span class="folio-badge folio-badge--author">{{ folio_ui.first_author | escape }}</span>{% endif -%}
+        {{ item.after[folio_lang] | escape }}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% if folio_section == 'home' or folio_section == 'cv' %}
 <section id="awards" class="folio-section" aria-labelledby="folio-awards-title">
   <h2 id="folio-awards-title" class="folio-section-heading"><i class="fa-solid fa-trophy folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.honors | escape }}</h2>
@@ -174,7 +194,23 @@
       <li class="folio-paper"{% if folio_paper_prefix == 'SecFSM:' %} id="paper-secfsm"{% elsif paper.anchor %} id="{{ paper.anchor | escape }}"{% endif %}>
         <{{ folio_paper_title_heading }} class="folio-paper-title">{{ paper.title | escape }}</{{ folio_paper_title_heading }}>
         <p class="folio-paper-authors">{{ paper.authors | escape | replace: 'Ziteng Hu', '<strong>Ziteng Hu</strong>' }}</p>
-        <p class="folio-meta"><cite>{{ paper.venue | escape }}</cite>, {{ paper.year | escape }}{% if paper.details %}, {{ paper.details | escape }}{% endif %}.{% if paper.ccf %} <span class="folio-badge">{{ paper.ccf | escape }}</span>{% endif %}{% if paper.status == 'accepted' %} <span class="folio-badge">{{ folio_ui.accepted | escape }}</span>{% endif %}</p>
+        <div class="folio-paper-meta">
+          <p class="folio-meta"><cite>{{ paper.venue | escape }}</cite>, {{ paper.year | escape }}{% if paper.details %}, {{ paper.details | escape }}{% endif %}.</p>
+          {% if paper.ccf or paper.status == 'accepted' %}
+          <div class="folio-paper-labels">
+            {% if paper.ccf %}
+              {% if paper.ccf_url %}
+              <a class="folio-badge folio-badge--ccf" href="{{ paper.ccf_url | escape }}" aria-label="{{ folio_ui.ccf_rating | escape }}: {{ paper.ccf | escape }}">{{ paper.ccf | escape }}</a>
+              {% else %}
+              <span class="folio-badge folio-badge--ccf">{{ paper.ccf | escape }}</span>
+              {% endif %}
+            {% endif %}
+            {% if paper.status == 'accepted' %}
+            <span class="folio-badge folio-badge--status">{{ folio_ui.accepted | escape }}</span>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
         {% if paper.links.size > 0 %}
         <p class="folio-links">
           {% for link in paper.links %}
