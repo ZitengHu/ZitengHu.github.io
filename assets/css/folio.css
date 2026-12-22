@@ -527,28 +527,25 @@ html[lang^="zh"] .folio-section-heading {
   white-space: nowrap;
 }
 
+.folio-news-heading-icon,
+.folio-news-icon {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-variant-emoji: emoji;
+}
+
+.folio-news-heading-icon {
+  align-self: center;
+  flex: 0 0 auto;
+  font-size: .72em;
+  line-height: 1;
+}
+
 .folio-news-icon {
   display: grid;
   place-items: center;
-  inline-size: 1.55rem;
   block-size: 1.55rem;
-  margin-top: .03rem;
-  border-radius: .27rem;
-  background: var(--wash);
-  color: var(--violet);
-  font-size: .74rem;
-}
-
-.folio-news-icon :is(.fa-award, .fa-trophy, .fa-medal) {
-  color: var(--plum);
-}
-
-.folio-news-icon :is(.fa-file-circle-check, .fa-circle-check, .fa-hand-holding-dollar) {
-  color: var(--rose);
-}
-
-.folio-news-icon :is(.fa-code, .fa-laptop-code, .fa-terminal, .fa-microchip, .fa-flask, .fa-seedling) {
-  color: var(--blue);
+  font-size: 1.1rem;
+  line-height: 1;
 }
 
 .folio-news-copy {
@@ -850,10 +847,8 @@ html[lang^="zh"] .folio-section-heading {
   }
 
   .folio-news-icon {
-    inline-size: 1.27rem;
-    block-size: 1.27rem;
-    margin-top: .18rem;
-    font-size: .7rem;
+    block-size: 1.4rem;
+    font-size: 1rem;
   }
 
   :is(.folio-awards, .folio-timeline) > li:has(> .folio-date:first-child) {

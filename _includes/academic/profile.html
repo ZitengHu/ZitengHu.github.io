@@ -68,12 +68,12 @@
 
 {% if folio_section == 'home' and site.data.folio_news.size > 0 %}
 <section id="news" class="folio-section" aria-labelledby="folio-news-title">
-  <h2 id="folio-news-title" class="folio-section-heading"><i class="fa-solid fa-newspaper folio-section-icon" aria-hidden="true"></i> {{ folio_ui.news | escape }}</h2>
+  <h2 id="folio-news-title" class="folio-section-heading"><span class="folio-news-heading-icon" aria-hidden="true">🔥</span> {{ folio_ui.news | escape }}</h2>
   <ul class="folio-news-list">
     {% for item in site.data.folio_news %}
     <li>
       <time class="folio-news-date" datetime="{{ item.month | escape }}">{{ item.month | replace: '-', '.' | escape }}</time>
-      <span class="folio-news-icon" aria-hidden="true"><i class="fa-solid fa-{{ item.icon | escape }}"></i></span>
+      <span class="folio-news-icon" aria-hidden="true">{{ item.emoji | escape }}</span>
       <div class="folio-news-copy">
         {{ item.before[folio_lang] | escape -}}
         <a href="{{ item.url | escape }}">{{ item.label[folio_lang] | escape }}</a>
