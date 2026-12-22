@@ -68,7 +68,7 @@
 
 {% if folio_section == 'home' and site.data.folio_news.size > 0 %}
 <section id="news" class="folio-section" aria-labelledby="folio-news-title">
-  <h2 id="folio-news-title" class="folio-section-heading"><span class="folio-news-heading-icon" aria-hidden="true">🔥</span> {{ folio_ui.news | escape }}</h2>
+  <h2 id="folio-news-title" class="folio-section-heading"><span class="folio-heading-emoji" aria-hidden="true">🔥</span> {{ folio_ui.news | escape }}</h2>
   <ul class="folio-news-list">
     {% for item in site.data.folio_news %}
     <li>
@@ -88,7 +88,7 @@
 
 {% if folio_section == 'home' or folio_section == 'cv' %}
 <section id="awards" class="folio-section" aria-labelledby="folio-awards-title">
-  <h2 id="folio-awards-title" class="folio-section-heading"><i class="fa-solid fa-trophy folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.honors | escape }}</h2>
+  <h2 id="folio-awards-title" class="folio-section-heading"><span class="folio-heading-emoji" aria-hidden="true">🏆</span> {{ folio_ui.honors | escape }}</h2>
   <ul id="honors" class="folio-awards">
     {% for item in folio_profile.awards %}
     <li><span class="folio-date">{{ item.dates | escape }}</span><span>{{ item.title[folio_lang] | escape }}</span></li>
@@ -99,7 +99,7 @@
 
 {% if folio_section == 'home' or folio_section == 'cv' or folio_section == 'research' %}
 <section id="research" class="folio-section" aria-labelledby="folio-research-title">
-  <h2 id="folio-research-title" class="folio-section-heading"><i class="fa-solid fa-microchip folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.research | escape }}</h2>
+  <h2 id="folio-research-title" class="folio-section-heading"><span class="folio-heading-emoji" aria-hidden="true">🔬</span> {{ folio_ui.research | escape }}</h2>
   {% unless folio_section == 'home' %}
   <ul id="research-interests" class="folio-topics">
     {% for item in folio_profile.interests %}
@@ -150,7 +150,7 @@
   {% endif %}
   {% if folio_profile.funding.size > 0 %}
   <div id="research-funding">
-    <h3><i class="fa-solid fa-hand-holding-dollar folio-inline-icon" aria-hidden="true"></i> {{ folio_ui.funding | escape }}</h3>
+    <h3><span class="folio-heading-emoji folio-inline-icon" aria-hidden="true">💰</span> {{ folio_ui.funding | escape }}</h3>
     {% for item in folio_profile.funding %}
     <article class="folio-project">
       <h4>{{ item.title[folio_lang] | escape }}</h4>
@@ -183,7 +183,7 @@
 {% endif %}
 <section id="publications" class="folio-section" aria-labelledby="{{ folio_publications_label_id }}">
   {% unless folio_section == 'publications' %}
-  <h2 id="folio-publications-title" class="folio-section-heading"><i class="fa-solid fa-book-open folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.publications | escape }}</h2>
+  <h2 id="folio-publications-title" class="folio-section-heading"><span class="folio-heading-emoji" aria-hidden="true">📚</span> {{ folio_ui.publications | escape }}</h2>
   {% endunless %}
   {% for year in folio_years %}
     {% assign folio_papers = folio_publications | where: 'year', year %}
@@ -224,7 +224,7 @@
   {% endfor %}
   {% if folio_manuscripts.size > 0 %}
   <div id="manuscripts">
-    <{{ folio_paper_group_heading }} class="folio-pub-year"><i class="fa-solid fa-file-lines folio-inline-icon" aria-hidden="true"></i> {{ folio_ui.manuscripts | escape }}</{{ folio_paper_group_heading }}>
+    <{{ folio_paper_group_heading }} class="folio-pub-year"><span class="folio-heading-emoji folio-inline-icon" aria-hidden="true">📝</span> {{ folio_ui.manuscripts | escape }}</{{ folio_paper_group_heading }}>
     <ul class="folio-paper-list">
       {% for paper in folio_manuscripts %}
       <li class="folio-paper">
@@ -244,7 +244,7 @@
 {% if folio_section == 'home' or folio_section == 'cv' or folio_section == 'software' %}
 <section id="software" class="folio-section" aria-labelledby="{% if folio_section == 'software' %}folio-title{% else %}folio-software-title{% endif %}">
   {% unless folio_section == 'software' %}
-  <h2 id="folio-software-title" class="folio-section-heading"><i class="fa-solid fa-code folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.software | escape }}</h2>
+  <h2 id="folio-software-title" class="folio-section-heading"><span class="folio-heading-emoji" aria-hidden="true">💻</span> {{ folio_ui.software | escape }}</h2>
   {% endunless %}
   {% for item in folio_profile.software %}
   <article class="folio-software">
@@ -273,7 +273,7 @@
 
 {% if folio_section == 'home' or folio_section == 'cv' or folio_section == 'research' %}
 <section id="{% if folio_section == 'research' %}research-experience{% else %}background{% endif %}" class="folio-section" aria-labelledby="folio-background-title">
-  <h2 id="folio-background-title" class="folio-section-heading"><i class="fa-solid {% if folio_section == 'research' %}fa-flask{% else %}fa-graduation-cap{% endif %} folio-section-icon academic-section-icon" aria-hidden="true"></i> {% if folio_section == 'research' %}{{ folio_ui.experience | escape }}{% else %}{{ folio_background_label | escape }}{% endif %}</h2>
+  <h2 id="folio-background-title" class="folio-section-heading"><span class="folio-heading-emoji" aria-hidden="true">{% if folio_section == 'research' %}🧪{% else %}🎓{% endif %}</span> {% if folio_section == 'research' %}{{ folio_ui.experience | escape }}{% else %}{{ folio_background_label | escape }}{% endif %}</h2>
   <div{% unless folio_section == 'research' %} class="folio-background-grid"{% endunless %}>
     {% unless folio_section == 'research' %}
     <div id="education">
@@ -321,7 +321,7 @@
 
 {% if folio_section == 'home' or folio_section == 'cv' %}
 <section id="service" class="folio-section" aria-labelledby="folio-service-title">
-  <h2 id="folio-service-title" class="folio-section-heading"><i class="fa-solid fa-clipboard-check folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.service | escape }}</h2>
+  <h2 id="folio-service-title" class="folio-section-heading"><span class="folio-heading-emoji" aria-hidden="true">🤝</span> {{ folio_ui.service | escape }}</h2>
   <p id="academic-service" class="folio-service-label">{{ folio_ui.reviewer | escape }}</p>
   <ul class="folio-service-list">
     {% for item in folio_profile.service %}
@@ -333,7 +333,7 @@
 
 {% if folio_section == 'cv' %}
 <section id="patents" class="folio-section" aria-labelledby="folio-patents-title">
-  <h2 id="folio-patents-title" class="folio-section-heading"><i class="fa-solid fa-scroll folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.patents | escape }}</h2>
+  <h2 id="folio-patents-title" class="folio-section-heading"><span class="folio-heading-emoji" aria-hidden="true">📜</span> {{ folio_ui.patents | escape }}</h2>
   <ul>
     {% for item in folio_profile.patents %}
     <li>{{ item.title[folio_lang] | escape }} <span class="folio-meta">({{ item.status[folio_lang] | escape }})</span></li>
@@ -341,7 +341,7 @@
   </ul>
 </section>
 <section id="skills" class="folio-section" aria-labelledby="folio-skills-title">
-  <h2 id="folio-skills-title" class="folio-section-heading"><i class="fa-solid fa-screwdriver-wrench folio-section-icon academic-section-icon" aria-hidden="true"></i> {{ folio_ui.skills | escape }}</h2>
+  <h2 id="folio-skills-title" class="folio-section-heading"><span class="folio-heading-emoji" aria-hidden="true">🛠️</span> {{ folio_ui.skills | escape }}</h2>
   <dl class="folio-skills">
     {% for item in folio_profile.skills %}
     <dt>{{ item.title[folio_lang] | escape }}</dt>

@@ -421,34 +421,11 @@ html[lang^="zh"] .folio-section-heading {
   font-weight: 650;
 }
 
-.folio-section-heading .folio-section-icon,
-.folio-section-heading > i {
+.folio-section-heading .folio-heading-emoji {
   align-self: center;
   flex: 0 0 auto;
-  width: 1.18em;
-  color: var(--accent);
-  font-size: .64em;
-  text-align: center;
-}
-
-.folio-section-heading :is(.fa-award, .fa-trophy, .fa-medal) {
-  color: var(--plum);
-}
-
-.folio-section-heading :is(.fa-microchip, .fa-layer-group, .fa-flask) {
-  color: var(--blue);
-}
-
-.folio-section-heading :is(.fa-book, .fa-book-open, .fa-file-lines, .fa-newspaper) {
-  color: var(--violet);
-}
-
-.folio-section-heading :is(.fa-code, .fa-terminal, .fa-laptop-code) {
-  color: var(--indigo);
-}
-
-.folio-section-heading :is(.fa-graduation-cap, .fa-briefcase, .fa-building-columns) {
-  color: var(--rose);
+  font-size: .72em;
+  line-height: 1;
 }
 
 .folio-section :where(h3, h4) {
@@ -527,17 +504,10 @@ html[lang^="zh"] .folio-section-heading {
   white-space: nowrap;
 }
 
-.folio-news-heading-icon,
+.folio-heading-emoji,
 .folio-news-icon {
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   font-variant-emoji: emoji;
-}
-
-.folio-news-heading-icon {
-  align-self: center;
-  flex: 0 0 auto;
-  font-size: .72em;
-  line-height: 1;
 }
 
 .folio-news-icon {
